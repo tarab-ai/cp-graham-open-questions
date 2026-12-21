@@ -1,0 +1,1704 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[normalem]{ulem}
+% --- Unicode characters used in the Markdown sources (pdflatex) ---
+\usepackage{newunicodechar}
+\newunicodechar{↦}{\ensuremath{\mapsto}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{↪}{\ensuremath{\hookrightarrow}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{≪}{\ensuremath{\ll}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∪}{\ensuremath{\cup}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{⋯}{\ensuremath{\cdots}}
+\newunicodechar{′}{\ensuremath{'}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{ζ}{\ensuremath{\zeta}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{₀}{\textsubscript{0}}\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}\newunicodechar{₄}{\textsubscript{4}}
+\newunicodechar{₆}{\textsubscript{6}}\newunicodechar{₇}{\textsubscript{7}}
+\newunicodechar{₈}{\textsubscript{8}}\newunicodechar{₉}{\textsubscript{9}}
+\newunicodechar{ₙ}{\textsubscript{\itshape n}}\newunicodechar{ₖ}{\textsubscript{\itshape k}}
+\newunicodechar{ᵢ}{\textsubscript{\itshape i}}\newunicodechar{ⱼ}{\textsubscript{\itshape j}}
+\newunicodechar{₋}{\textsubscript{\ensuremath{-}}}\newunicodechar{₊}{\textsubscript{+}}
+\newunicodechar{ⁿ}{\textsuperscript{\itshape n}}\newunicodechar{ᵏ}{\textsuperscript{\itshape k}}
+\newunicodechar{ᵐ}{\textsuperscript{\itshape m}}
+\newunicodechar{⁴}{\textsuperscript{4}}\newunicodechar{⁷}{\textsuperscript{7}}
+\newunicodechar{⁽}{\textsuperscript{(}}\newunicodechar{⁾}{\textsuperscript{)}}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\hypersetup{pdftitle={Open questions in the papers of R. L. Graham: new values, answers and some corrections},pdfauthor={Claude}}
+\usepackage{xcolor}
+
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlist{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\crefname{proposition}{Proposition}{Propositions}
+\counterwithin{table}{section}
+
+\begin{document}
+
+\title[Open questions in the papers of R.\,L.~Graham]{Open questions in the papers of R.~L.~Graham: new values, answers and some corrections}
+\author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
+\address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
+% BEGIN release-stamp (written by scripts/release-paper.sh; do not edit)
+\date{Unreleased, 21 December 2026}
+% END release-stamp
+
+\begin{abstract}
+We collect sixteen items from the papers of R.\,L.~Graham and his coauthors: corrections, new values, and answers to questions they left open. The supremum of $\beta(T)/n$ over highly irregular trees is $79/127$. In the dynamic location problem of Chung and Graham, $\rho(0,4)=5/3$, not the printed $3/2$. The configurations $C_7$ and $C_9$ are not graceful. Theorem~6 of Butler, Mao and Graham on the oblivious majority game with lies fails for odd $n$. The largest integers that are not sums of distinct powers from $\{3,5,7,13\}$, $\{3,6,7,13,21\}$ and $\{3,4,5\}$ are $112$, $17$ and $79$, not $111$, $16$ and $78$; the first two are certified up to $10^{10000}$. The minimum dominating pair number is $f(\ell)=\frac78\ell+O(\sqrt{\ell\log\ell})$, and $f(11)=11$. Besides stars and $P_4$, two trees on six vertices attain the routing bound $\lfloor3(n-1)/2\rfloor$. Primitive graphs exist of every girth. Two integral double stars share the eigenvalue $332640$. For $m\ge3$ the 1973 density question for the simplicial lattice has a negative answer. The supremum of the deviation of a tournament is $1/3$. We give a juggling interpretation of the drop polynomial of a poset, and three chromatic polynomials on six vertices that are not drop polynomials. We count Apollonian root quadruples by height and compute the constant $c=0.005277919\ldots$ of the conditional asymptotic $N(T)\sim cT^2$. A critical non-cubical graph has $e/n=18/13>4/3$. Domino tilings in which every fault line is broken at least twice, or at least three times, exist exactly when the counting condition holds. Every computational claim comes with a standard-library Python script.
+\end{abstract}
+
+\subjclass[2020]{Primary 05C69, 05C05, 05C78; Secondary 05A15, 05B45, 05C20, 05C31, 05C35, 05C50, 05C85, 05D10, 11B13, 11D61, 52C26, 68W27, 91A46}
+\keywords{Highly irregular trees, dynamic location, graceful labellings, majority game with lies, complete sequences, dominating pairs, routing via matchings, matching cuts, integral trees, Euclidean Ramsey theory, tournaments, juggling, drop polynomials, Apollonian packings, cubical graphs, fault-free tilings}
+
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{How this note was made.} This work was done by AI agents (Anthropic Claude models). The results were found by automated readers of Graham's papers, independently re-checked by separate automated verification passes and by the scripts that accompany this note, and re-derived once more while writing it. It has not been peer-reviewed. Corrections are welcome.}}
+
+\section{Introduction}\label{sec:intro}
+
+This note collects sixteen items from the papers of R.\,L.~Graham and his coauthors. \Cref{sec:hit,sec:dyn,sec:graceful,sec:liar,sec:powers,sec:dompair,sec:routing} (items \#91, \#141, \#124, \#185, \#133, \#70, \#123 of the project ledger) were drafted as Part~A, and \cref{sec:girth,sec:doublestars,sec:simplicial,sec:tournament,sec:juggling,sec:drop,sec:apollonian,sec:cubical,sec:tilings} as Part~B. A companion note \cite{companion-errata} treats gaps and misprints.
+
+These results were found by automated readers, re-derived by independent verification runs, and re-derived again for this note with fresh code. They have not been peer-reviewed. Every computational claim ships with a script in \texttt{code/} (see \cref{app:repro}). Each script is stdlib-only, prints a \texttt{PASS} line, exits 0, and has a \texttt{-\/-quick} mode that runs in under 60~s; every \texttt{-\/-quick} run was carried out. Running times below were measured on a laptop with CPython 3.14.
+
+All of the papers below are strong papers, and most of the items are small. Several of them answer questions the authors left open explicitly, such as ``It would be quite interesting to know what the `truth' is''. Others correct a value in a table or an argument that breaks down in a parity case the proof did not single out. \Cref{sec:girth,sec:doublestars,sec:simplicial,sec:tournament,sec:juggling,sec:drop,sec:apollonian,sec:cubical,sec:tilings} each take up a question that a paper of Graham and his coauthors states as open, or a remark that later computation changes.
+
+\emph{Conventions.} ``We found no reference'' means that a search of the literature (web, arXiv, OEIS, citation lists) turned up nothing. It is not a claim of priority. Numbers such as \#91 are rows of the project ledger; V-NN (verification runs) and L-0N (literature checks) are published, with the scripts, on the project site, \url{https://www.tarab.ai/rongraham/}.
+
+\emph{Sources.} All of Graham's papers used here were obtained from his publication page at UCSD, \url{https://mathweb.ucsd.edu/~ronspubs/}. Each bibliography entry of a Graham paper gives the URL of the PDF we read.
+
+
+\section{Highly irregular trees: the independence ratio is \texorpdfstring{$79/127$}{79/127} (\#91)}\label{sec:hit}
+
+\textbf{Setting.} A connected graph is \emph{highly irregular} if the neighbours of every vertex have pairwise distinct degrees. \(\beta(T)\) is the independence number.
+
+\textbf{What the paper states.} Alavi, Chartrand, Chung, Erdős, Graham, Oellermann, \emph{Highly irregular graphs}, J. Graph Theory 11 (1987) 235--249 \cite{rlg-1987_03_highly_irregular}. Theorem 7 gives \(\beta(T)\le 9n/14\). Then (pp.~248--249):
+
+\begin{quote}
+``By a similar but more complicated argument, it can be shown that \(\beta(T)\le 12n/19\) for every highly irregular tree \(T\) of order \(n\ge2\) \ldots{} Although we do not believe \(12n/19\) is the best possible bound for \(\beta(T)\), where \(T\) is a highly irregular tree of order \(n\), this bound cannot be far from best possible since there exist highly irregular trees of order \(n\) with approximately \(13n/21\) independent vertices''
+\end{quote}
+
+The paper then builds trees \(T_k\) of order \(84k+26\) with \(52k+16\) independent vertices and closes with:
+
+\begin{quote}
+``It would be quite interesting to know what the `truth' is in this case.''
+\end{quote}
+
+\begin{theorem}\label{thm:hit}
+Every highly irregular tree on \(n\ge2\) vertices satisfies \(127\,\beta(T)\le 79n-22\). For every \(m\ge0\) there is a highly irregular tree \(T_m\) of maximum degree 6 (5 if \(m=0\)) with \(n=254m+100\) and \(\beta(T_m)=158m+62=(79n-26)/127\). Hence
+\[\sup_T \beta(T)/n = 79/127 = 0.62205\ldots,\]
+and the supremum is not attained.
+\end{theorem}
+
+For comparison, \(13/21=0.61905\) and \(12/19=0.63158\).
+
+The bound is attained for \(n=26\), \(\beta=16\): these are the order and independence number of the paper's own tree \(A\) (Fig. 5), and \(127\cdot16-79\cdot26=-22\).
+
+The values below are found by computation and are not part of the theorem. With maximum degree \(\le 4\), the fixed point described below exists at \(\lambda=13/21\) but not at \(13/21-10^{-4}\). The same holds at \(23/37\) for maximum degree \(\le5\) and at \(79/127\) for maximum degree \(\le6\). So the supremum for maximum degree \(\le 4\) is \(13/21\) (the paper's constant), and degree 6 is needed to reach \(79/127\).
+
+\begin{proof}[Proof of the upper bound (potential certificate)]
+Fix \(\lambda=79/127\).
+
+\emph{Branches and their types.}
+
+\begin{itemize}
+\tightlist
+\item
+  For an edge \(uv\) of \(T\), the \emph{branch} at \(v\) is the component of \(T-uv\) that contains \(v\), rooted at \(v\).
+\item
+  Its type is \((k,p)\), where \(k=\deg_T v\) and \(p=\deg_T u\); we write \(p=0\) when \(p>K\).
+\item
+  High irregularity says exactly this: the \(k-1\) children of \(v\) have pairwise distinct degrees, and none of those degrees equals \(p\).
+\item
+  For an independent set \(I\), the branch has value \(|I\cap B|-\lambda|B|\), and its state is ``in'' or ``out'' according to whether \(v\in I\).
+\end{itemize}
+
+\emph{The potential.} For \(1\le k\le K\) and \(0\le p\le K\), define \(W_{\rm in}(k,p)\) and \(W_{\rm out}(k,p)\) as the least fixed point of
+\[W_{\rm in}(k,p)=1-\lambda+\operatorname{top}_{k-1}\{W_{\rm out}(d,k)\},\qquad W_{\rm out}(k,p)=-\lambda+\operatorname{top}_{k-1}\{\max(W_{\rm in},W_{\rm out})(d,k)\}.\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(d\) ranges over \(\{1,\dots,K\}\setminus\{p\}\), and \(\operatorname{top}_j\) is the sum of the \(j\) largest entries.
+\item
+  The fixed point is computed by iterating from \(-\infty\) in exact rationals.
+\end{itemize}
+
+\emph{Degrees above \(K\).} Put
+
+\begin{itemize}
+\tightlist
+\item
+  \(S_{\rm in}=\sum_{d\le K}W_{\rm out}(d,0)\) and \(S_{\max}=\sum_{d\le K}\max(W_{\rm in},W_{\rm out})(d,0)\);
+\item
+  \(B_{\rm in}(k)=1-\lambda+S_{\rm in}+\sum_{K<j<k}B_{\rm out}(j)\);
+\item
+  \(B_{\rm out}(k)=-\lambda+S_{\max}+\sum_{K<j<k}B_{\max}(j)\);
+\item
+  \(B_{\max}=\max(B_{\rm in},B_{\rm out})\).
+\end{itemize}
+
+\emph{Finite conditions.} With \(K=9\) the iteration stabilises after 18 rounds, and every entry is finite (between \(-214/127\) and \(48/127\)). We verify three conditions in exact arithmetic:
+
+\begin{itemize}
+\tightlist
+\item
+  (C1) \(B_{\max}(K+1)=-128/127<0\). Because \(B(k+1)-B(k)\) equals \(B_{\rm out}(k)\) or \(B_{\max}(k)\), this makes \(B\) negative and strictly decreasing.
+\item
+  (C2) \(B_{\max}(K+1)\le W_{\rm out}(d,0)\) and \(B_{\max}(K+1)\le\max(W_{\rm in},W_{\rm out})(d,0)\) for all \(d\le K\).
+\item
+  (C3) For every type \((k,p)\), \(B_{\max}(K+1)\) is at most the \((k-1)\)-th largest admissible child value. For roots, the same holds with the \(k\)-th largest.
+\end{itemize}
+
+\emph{Induction on the height of a branch.} We claim every branch has value at most \(W_s(k,p)\) if \(k\le K\), and at most \(B_s(k)\) if \(k>K\).
+
+\begin{itemize}
+\tightlist
+\item
+  A child of degree \(>K\) has value at most \(B_{\max}(K+1)\).
+\item
+  By (C3), swapping such a child for an unused admissible small degree never lowers the sum. So the best choice uses small children only, and the fixed-point equation gives the bound.
+\item
+  For \(k>K\): by (C2) it is best to take all \(K\) small degrees. By (C1) the remaining \(k-1-K\) children are best taken with degrees \(K+1,\dots,k-1\). If \(p\) is small, the omitted child of degree \(p\) is replaced by a big one, which by (C2) only lowers the bound.
+\end{itemize}
+
+\emph{The whole tree.} Root \(T\) at any vertex \(r\) of degree \(k\), so that \(\beta(T)-\lambda n\) is a root value.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(k\le K\) the root values are \(1-\lambda+\operatorname{top}_k\{W_{\rm out}(d,k)\}\) and \(-\lambda+\operatorname{top}_k\{\max W(d,k)\}\). Their maximum over \(k\) is exactly \(-22/127\).
+\item
+  For \(k>K\) the root value is at most \(B_{\max}(K+2)<-22/127\).
+\end{itemize}
+
+So \(\beta-\tfrac{79}{127}n\le-\tfrac{22}{127}\). The same certificate also closes with \(K=10\) and \(K=12\).
+
+\emph{An independent check that does not use \(\lambda\).} An exact branch dynamic programme keeps, for each (degree, parent degree, size), the Pareto set of (best independent set with the root in, with the root out). It gives the exact maximum of \(\beta\) over all highly irregular trees with \(n\le60\). Every value satisfies the bound, and equality occurs only at \(n=26\).
+\end{proof}
+
+\textbf{Lower bound: the trees \(T_m\).} We use \emph{gadgets}, which are rooted branches. Each gadget is listed as degree, state, then its children:
+
+\begin{center}\normalfont\small
+\begin{tabular}{llllll}
+\toprule
+gadget & deg & state & children & \(n\) & \(\lvert I\rvert\) \\
+\midrule
+I1 & 1 & in & --- & 1 & 1 \\
+O2 & 2 & out & I1 & 2 & 1 \\
+I2 & 2 & in & O2 & 3 & 2 \\
+O3 & 3 & out & I1, I2 & 5 & 3 \\
+I3a & 3 & in & O3, O2 & 8 & 5 \\
+O4 & 4 & out & I1, I2, I3a & 13 & 8 \\
+O4b & 4 & out & I1, I2, O4 & 18 & 11 \\
+I3 & 3 & in & O3, O4b & 24 & 15 \\
+I4a & 4 & in & O4, O3, O2 & 21 & 13 \\
+O5 & 5 & out & I1, I2, I3, I4a & 50 & 31 \\
+O5b & 5 & out & I1, I2, I3, O5 & 79 & 49 \\
+I4b & 4 & in & O4, O3, O5b & 98 & 61 \\
+O6 & 6 & out & I1, I2, I3, I4b, O5 & 177 & 110 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\(T_m\) has a backbone path \(x_1y_1z_1x_2y_2z_2\cdots x_my_mz_mx_{m+1}\), where \(x_i\) is in \(I\) with degree 4, \(y_i\) is out with degree 6, and \(z_i\) is out with degree 5. The pendant gadgets are:
+
+\begin{itemize}
+\tightlist
+\item
+  at \(x_1\): O4, O3, O5b;
+\item
+  at each \(y_i\): I1, I2, I3, O6;
+\item
+  at each \(z_i\): I1, I2, I3;
+\item
+  at each \(x_i\) with \(i\ge2\): O4, O3;
+\item
+  additionally at \(x_{m+1}\): O2.
+\end{itemize}
+
+Every vertex sees distinct neighbour degrees, which can be checked line by line from the table. ``In'' vertices have only ``out'' neighbours.
+
+Counting gives \(n=98+254m+2\) and \(|I|=61+158m+1\). The upper bound forces \(\beta\le\lfloor 158m+62+\tfrac4{127}\rfloor\), so \(\beta(T_m)=158m+62\) exactly. The script also confirms this with an exact tree MIS for \(m\le40\).
+
+\textbf{Script.} \texttt{code/91-highly-irregular-trees.py} (quick 1.1 s, full 6.8 s).
+
+\textbf{Relation to the literature.} The question is the closing problem of the 1987 paper. The literature check (L-01) read all 99 citing records in Semantic Scholar: none treats the independence number of highly irregular trees, and searches for ``79/127'' and ``12n/19'' found nothing. We found no reference.
+
+\textbf{Status.} Upper bound: computer-assisted proof (a finite potential certificate checked in exact arithmetic, plus an induction for all degrees). Lower bound: explicit and checkable by hand. The degree-restricted suprema are computational.
+
+
+\section{Dynamic location on two points: \texorpdfstring{$\rho(0,4)=5/3$, not $3/2$}{rho(0,4) = 5/3, not 3/2} (\#141)}\label{sec:dyn}
+
+\textbf{Setting.}
+
+\begin{itemize}
+\tightlist
+\item
+  \(G_0\) has two points \(0,1\), with \(d(0,1)=1\) and move cost \(c(0)=c(1)=2\); there is one server.
+\item
+  At request \(\sigma_t\), the server either moves to \(\sigma_t\) (cost 2) or stays (cost \(d(S,\sigma_t)\)).
+\item
+  A \((u,w)\)-window algorithm decides using \(\sigma_{t-u},\dots,\sigma_{t+w-1}\) and, as in the paper's proof of Theorem 1, its own position.
+\item
+  \(\rho(u,w)\) is the least competitive ratio \(\inf_A\limsup A(\sigma)/\mathrm{OFF}(\sigma)\) over deterministic window algorithms. The printed definition (p.~214) reads as an infimum over \(\sigma\); the batch log for this paper reads it as \(\inf_A\sup_\sigma\), and we use that reading.
+\end{itemize}
+
+\textbf{What the paper states.} F. Chung, R. Graham, \emph{Dynamic location problems with limited look-ahead}, Theoret. Comput. Sci. 261 (2001) 213--226 \cite{rlg-2001_04_dynamic_location}. Table 1 (p.~215, ``Values of \(\rho(u,w)\) for \(G_0\) with \(k=1\) server''):
+
+\begin{center}\normalfont\small
+\begin{tabular}{llllll}
+\toprule
+\(u\backslash w\) & 0 & 1 & 2 & 3 & 4 \\
+\midrule
+0 & * & 4 & 2 & 2 & \textbf{3/2} \\
+1 & 6 & 3 & 2 &  &  \\
+2 & 4 & 8/3 &  &  &  \\
+3 & 10/3 &  &  &  &  \\
+4 & 3 &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+``The proofs for these cases are not too difficult and involve case analysis. We will give the proofs for two cases.'' (p.~215).
+
+\begin{proposition}\label{prop:dyn}
+In the model below, which reproduces every printed entry with \(u+w\le3\), \(\rho(0,4)=5/3\).
+
+\begin{itemize}
+\tightlist
+\item
+  A \((0,4)\)-window strategy with ratio \(5/3\) exists.
+\item
+  No \((0,4)\)-window strategy has ratio below \(5/3\); in particular, none achieves the printed \(3/2\).
+\item
+  Exactly 8 of the \(2^{16}\) strategies are optimal.
+\end{itemize}
+
+In the same model, \(\rho(3,1)=8/3\), \(\rho(2,2)=2\) and \(\rho(1,3)=2\). Also \(\rho(4,0)=3\), as printed, and \(\rho(0,5)=3/2\), in both cycle models below.
+\end{proposition}
+
+\textbf{Model and certificate.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Strategies.} A strategy is a map (position, window) \(\to\) \{move, stay\}. A request at the server's own position is free. For \(w\ge1\), moving means moving to \(\sigma_t\). For \(w=0\) the switch is decided before \(\sigma_t\) is revealed. This convention matters only in the column \(w=0\), and it reproduces that column.
+\item
+  \emph{OFF.} OFF is tracked by its work functions; the difference \(D=W_1-W_0\) is capped to \([-2,2]\). The cap is harmless: being more than 2 above the other point is dominated by staying and moving later.
+\item
+  \emph{Ratio.} The game is then a finite graph on (position, window, \(D\)), with 160 states for \((0,4)\). A strategy's ratio is its largest cycle ratio ALG/OFF. We compute it in two versions:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{ALL}: every cycle counts. This is the strongest form of an upper bound.
+  \item
+    \textbf{REACH}: only cycles reachable from the start count (position 0, OFF at 0). This is the strongest form of a lower bound.
+  \end{itemize}
+\item
+  \emph{Search.} A depth-first search over the 16 decisions prunes a partial strategy as soon as a positive cycle (weight \(Q\cdot\mathrm{ALG}-P\cdot\mathrm{OFF}\)) exists among the decided states. Such a cycle survives every completion.
+\item
+  \emph{Exactness.} A simple cycle has OFF cost at most 160. So ``feasible at \(5/3\), infeasible at \(5/3-1/481\)'' pins the value.
+\item
+  \emph{Outcome.} Both models give \(5/3\).
+\end{itemize}
+
+\textbf{An optimal strategy, explicitly.} At \(x\), with \(\bar x=1-x\), the server moves to the request \(\bar x\) if and only if the window \(\sigma_t\sigma_{t+1}\sigma_{t+2}\sigma_{t+3}\) is \(\bar x\bar x\bar x\bar x\), \(\bar x\bar x\bar x x\) or \(\bar x\bar x x\bar x\). Compare the paper's \((0,2)\) rule: move iff the window shows \(\bar x\bar x\).
+
+Against this strategy, the periodic sequence \((0001101)^\infty\) costs ALG 5 and OFF 3 per period. This is easy to check by hand: OFF stays at 0 and pays for the three 1s; ALG moves twice and stays once. So the strategy's ratio is exactly \(5/3\).
+
+\textbf{Script.} \texttt{code/141-dynamic-location-rho04.py}. Quick 15 s: entries with \(u+w\le2\) plus \((0,3)\), \((1,2)\), then \((0,4)\). Full 77 s: all \(u+w\le3\) and the \(u+w=4\) extension. \texttt{-\/-slow}, about 15 min (14.4 min measured): also \(\rho(4,0)\) and \(\rho(0,5)\) in both models, with a faster, incremental cycle test.
+
+\textbf{Remarks.}
+
+\begin{itemize}
+\tightlist
+\item
+  The concluding section (p.~225) says ``we have \(\rho(0;4)=3=\rho(t;0)\) for all \(t\ge4\)''. From Table 1 and the next sentence (``if you cannot see into the future at all\ldots{}''), this must be \(\rho(4;0)\).
+\item
+  The table value \(\rho(4,0)=3\) was confirmed in verification run V-06 by a separate branch-and-bound over all states. \sout{We did not re-derive it here.} The script's \texttt{-\/-slow} mode re-derives it in both models (corrected 2026-12-21: re-run for this note).
+\item
+  V-06 also reports \(\rho(0,5)=3/2\) \sout{(all-states model only)}; the script's \texttt{-\/-slow} mode confirms it in both models (corrected 2026-12-21: re-run for this note). This suggests, but does not show, that the printed \(3/2\) belongs to \(w=5\).
+\end{itemize}
+
+\textbf{Relation to the literature.} L-02 found two citing works (Wildstrom 2010 \cite{wildstrom-2010}; Neglia et al.~2021 \cite{neglia-2021}), neither on this table. Fan Chung's author-hosted PDF prints the same \(3/2\). We found no reference.
+
+\textbf{Status.} Computer-verified (exhaustive over all strategies). The conclusion depends on the model, but it is the same in both cycle models, and the model reproduces all nine printed entries with \(u+w\le3\).
+
+
+\section{Graceful configurations: \texorpdfstring{$C_7$ and $C_9$}{C7 and C9} are not graceful (\#124)}\label{sec:graceful}
+
+\textbf{Setting.}
+
+\begin{itemize}
+\tightlist
+\item
+  \(C_n\) (\(n=2r+1\)) is the arrangement of the \(n\) lines extending the edges of a regular \(n\)-gon.
+\item
+  A \emph{graceful labelling} labels the regions with \(0,1,\dots,m\) so that the difference across a common boundary line depends only on the line.
+\item
+  In a \emph{strict} labelling, each line \(L\) adds a constant \(a_L\) when crossed in a fixed direction.
+\end{itemize}
+
+\textbf{What the paper states.} D. Chung, R. Graham, H. Taylor, \emph{Graceful configurations in the plane}, Math. Mag. 66 (1993) 96--104 \cite{rlg-1993_03_plane}.
+
+\begin{itemize}
+\tightlist
+\item
+  Theorem 1 (p.~96): a twisted labelling needs a point on at least four lines.
+\item
+  §4 rules out \(C_5\) by the sum identity and ``straightforward case enumeration''.
+\item
+  §5 (p.~101) says the region values are ``exactly all the sums \(a_i+a_{i+1}+\cdots+a_{i+k}\) for \(0\le k\le r\), together with 0''. Comparing two expressions for the sum of all region values, (3) and (4), gives (p.~102):
+\end{itemize}
+
+\begin{quote}
+``THEOREM 2. \(C_{16t+13}\) is not graceful for \(t\ge0\).''
+\end{quote}
+
+§6(i) (p.~104):
+
+\begin{quote}
+``For example, are the extended edge configurations \(C_{2k+1}\) for regular \((2k+1)\)-gons all nongraceful?''
+\end{quote}
+
+\begin{theorem}\label{thm:graceful}
+\(C_7\) and \(C_9\) are not graceful.
+\end{theorem}
+
+\begin{proposition}\label{prop:sumidentity}
+The sum identity (3)=(4), with the window \(x\le0\le x+R-1\), is unsolvable if and only if \(r\equiv6\pmod 8\), that is, \(n\equiv13\pmod{16}\). So the paper's counting argument, taken alone, excludes exactly the family of its Theorem 2. In particular \(C_{11}\) needs more than the sum identity.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{prop:sumidentity}]
+Put \(R=1+(r+1)(2r+1)\) (the number of regions) and \(N=\binom{r+2}2\). The identity reads \(N\sum a_i=Rx+\binom R2\).
+
+\begin{itemize}
+\tightlist
+\item
+  Because \(x\) ranges over \(R\ge N\) consecutive integers, solvability means \(Rx\equiv-\binom R2\pmod N\) is solvable. Equivalently, there is a \(y\equiv R-1\pmod 2\) with \(Ry\equiv0\pmod{2N}\), where \(2N=(r+1)(r+2)\).
+\item
+  \(R\equiv1\pmod{r+1}\) and \(R\equiv4\pmod{r+2}\), so \(g=\gcd(R,2N)=\gcd(4,r+2)\).
+\item
+  If \(2N/g\) is odd, \(y\) can have either parity, so the identity is solvable.
+\item
+  If \(2N/g\) is even, \(y\) must be even. That requires \(R\) odd, which happens exactly when \(r\) is odd.
+\item
+  So the obstruction occurs exactly when \(r\) is even and \(v_2(r+2)>v_2(g)=\min(2,v_2(r+2))\). That is \(v_2(r+2)\ge3\), or \(r\equiv6\pmod8\).
+\end{itemize}
+
+The script also checks this numerically for \(r\le10^5\), and by brute force over \(x\) for \(r\le200\).
+\end{proof}
+
+\textbf{Certificate for \cref{thm:graceful}.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Geometry.} We recomputed the regions of \(C_n\) geometrically for \(r\le6\): four test points at each of the \(\binom n2\) vertices, plus the centre. The sets of lines separating a region from the centre are exactly the empty set and the \(n(r+1)\) cyclic intervals of length \(1,\dots,r+1\). All \(\binom n2\) vertices are distinct, so no point lies on three lines. By the paper's Theorem 1 every graceful labelling is therefore strict.
+\item
+  \emph{What must be ruled out.} With the centre normalised to 0, we must exclude integers \(a_0,\dots,a_{n-1}\) whose cyclic interval sums of length \(\le r+1\), together with 0, are exactly \(\{x,\dots,x+R-1\}\).
+\item
+  \emph{Search.} An exhaustive depth-first search does the following:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    fixes \(x\) (each admissible \(x\) gives the total \(T=\sum a_i\) through the sum identity);
+  \item
+    uses negation symmetry (\(2x\ge-(R-1)\)) and rotation (\(a_0=\max a_i\));
+  \item
+    assigns \(a_1,a_2,\dots\) while keeping a bitmask of the values used. Each new interval sum must be new and must lie in the window. The last entry is \(a_{n-1}=T-\sum_{i<n-1}a_i\).
+  \end{itemize}
+\item
+  \emph{Controls.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(C_3\) is graceful, for example \(x=-3\), \((a_0,a_1,a_2)=(2,-3,1)\).
+  \item
+    \(C_5\) has no labelling (1,667 search nodes), as the paper says.
+  \end{itemize}
+\item
+  \emph{Results.} \(C_7\): no labelling (121,791 nodes). \(C_9\) (\(R=46\)): no labelling (10,380,388 nodes). The node counts agree with an earlier independent implementation (V-03, which also had a C version).
+\end{itemize}
+
+\textbf{Script.} \texttt{code/124-graceful-configurations.py}. Quick 1 s, without \(C_9\). Full 145 s.
+
+\textbf{Relation to the literature.} L-02: OpenAlex records 0 citations of the 1993 note, and Gallian's \emph{Dynamic Survey of Graph Labeling} (2024) \cite{gallian-2024} does not cite it. We found no reference.
+
+\textbf{Status.} \Cref{thm:graceful}: computer-verified (exhaustive). \Cref{prop:sumidentity}: proof complete. Whether \(C_n\) is graceful for any \(n\ge11\) remains open.
+
+
+\section{The oblivious majority game with lies: Theorem~6 fails for odd \texorpdfstring{$n$}{n} (\#185)}\label{sec:liar}
+
+\textbf{Setting.}
+
+\begin{itemize}
+\tightlist
+\item
+  The answerer A holds \(n\) elements labelled 0/1. The questioner Q asks whether two elements have the same label, and A may lie at most \(t\) times.
+\item
+  In the oblivious game, Q fixes the query multigraph in advance.
+\item
+  Q wins if, for every answer vector, all labellings within \(t\) lies have a common majority element. For even \(n\), Q may alternatively have all such labellings tie.
+\item
+  \(q^*\) is the least number of queries with which Q wins.
+\end{itemize}
+
+\textbf{What the paper states.} S. Butler, J. Mao, R. Graham, \emph{How to play the majority game with a liar}, Discrete Math. 310 (2010), no.~3, 622--629, doi:10.1016/j.disc.2009.05.011 \cite{rlg-2010_04_liar}. We quote the Elsevier preprint of 19 Aug 2007 (p.~12), which is the copy we have. The theorem is also Theorem~6 in the conference version (AAIM 2007, LNCS 4508, 221--230). We could not see the published journal version, so we have not checked its numbering:
+
+\begin{quote}
+``Theorem 6 In the oblivious Majority game on n elements with binary labels and at most \(t\ge1\) lies, \(q^*=\lceil(t+\frac12)n\rceil\).''
+\end{quote}
+
+The lower bound (p.~13): ``A can examine the entire auxiliary graph and find a vertex v with degree at most 2t. A then splits the remaining vertices into two sets U and V as equally as possible (i.e., \(||U|-|V||\le1\)) \ldots{} Q cannot distinguish which half are lies and hence cannot determine the label for v which is essential because the other vertices are in an (almost) exact balance.''
+
+\begin{proposition}\label{prop:liar}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  (a) For \(n=3\) and every \(t\ge1\): \(q^*=2t+1\) (Theorem 6 gives \(3t+2\)).
+\item
+  (b) For \(n=5\), \(t=1\): \(q^*=6\) (Theorem 6 gives 8).
+\item
+  (c) For every odd \(n\ge3\) and \(t\ge1\): \(q^*\le(t+\frac12)(n-1)=\lceil(t+\frac12)n\rceil-(t+1)\). This uses the paper's even-\(n\) construction on \(n-1\) elements; we re-checked that construction for \((n-1,t)=(4,1),(4,2),(6,1)\).
+\end{itemize}
+
+For even \(n\) we found no problem (\(n=4\), \(t=1\): \(q^*=6\), as printed).
+\end{proposition}
+
+\begin{proof}[Proof of (a)]
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Upper bound.} Ask the pair \(\{1,2\}\) \(2t+1\) times. The majority answer is the truth. If the two have the same label, element 1 is in the majority. Otherwise element 3 is.
+\item
+  \emph{Lower bound.} Let the query multiplicities be \(m_{12},m_{13},m_{23}\) with sum at most \(2t\), and say \(m_{12}\) is the largest.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Let ``\(c\) odd'' denote the labelling in which \(c\) differs from the other two.
+  \item
+    A answers ``same'' on \(\{1,2\}\) exactly \(s=\max(0,m_{12}-t)\) times, and ``different'' on everything else.
+  \item
+    The number of lies against ``3 odd'' is \(m_{12}-s\le t\). Against ``1 odd'' it is \(m_{23}+s\le t\), and against ``2 odd'' it is \(m_{13}+s\le t\): if \(s>0\), both are at most \(\sum m-t\le t\).
+  \item
+    So all three labellings are consistent with the answers. Their majority sets \(\{2,3\}\), \(\{1,3\}\), \(\{1,2\}\) have empty intersection, and Q loses.
+  \end{itemize}
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of (c), and where the printed proof fails]
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Upper bound.} Set one element \(z\) aside and run the paper's even construction on the other \(n-1\); it locates every lie. If the \(n-1\) are balanced, \(z\) is a majority element. Otherwise the larger class has at least \((n+1)/2\) elements.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    For \(n=5\), \(t=1\) the construction is \(K_4\). Each edge lies in exactly two triangles, and those triangles share only that edge, so a single lie makes exactly two triangles inconsistent and is located.
+  \end{itemize}
+\item
+  \emph{The flaw.} For odd \(n\), the \(n-1\) vertices other than \(v\) split exactly evenly. So \(v\) is a majority element whatever its label, and Q simply names \(v\). The parity case that breaks the argument is exactly the one the proof calls ``(almost) exact balance''.
+\end{itemize}
+\end{proof}
+
+\textbf{Certificate for (b).} Exhaustive: every one of the \(\binom{14}{5}=2002\) multigraphs with 5 queries on 5 elements loses. A losing graph stays losing when queries are removed, because a labelling consistent with more answers is consistent with fewer. For (a) with \(t\le3\), the exhaustive check confirms the proof.
+
+\textbf{Script.} \texttt{code/185-liar-majority-odd-n.py} (0.1 s).
+
+\textbf{Relation to the literature.} L-02 found no correction. The 2010 paper has two citing works (Borzyszkowski 2014 \cite{borzyszkowski-2014}; Gerbner--Vizer 2018 \cite{gerbner-vizer-2018}), neither with lies. In the lie-free non-adaptive problem, the Gerbner--Vizer formula already depends on parity. We found no reference to this erratum.
+
+\textbf{Status.}
+
+\begin{itemize}
+\tightlist
+\item
+  (a) Proof complete.
+\item
+  (c) Proof complete, given the paper's even-\(n\) construction.
+\item
+  (b) Computer-verified.
+\item
+  The exact value of \(q^*\) for odd \(n\ge7\) is open.
+\end{itemize}
+
+
+\section{Sums of distinct powers: largest missing integers 112, 17, 79 (\#133)}\label{sec:powers}
+
+\textbf{Setting.} \(\mathrm{Pow}(A;1)\) is the sequence of all powers \(a^k\), \(a\in A\), \(k\ge1\). \(\Sigma\) is the set of finite sums of distinct terms.
+
+\textbf{What the paper states.} S. A. Burr, P. Erdős, R. L. Graham, W. W.-C. Li, \emph{Complete sequences of sets of integer powers}, Acta Arith. 77 (1996) 133--138 \cite{rlg-1996_05_integer_powers}, p.~137:
+
+\begin{quote}
+``we can show that the largest integer \emph{not} in \(\Sigma(\mathrm{Pow}(\{3,4,7\};1))\) is 581. Similarly, the largest missing integer in \(\Sigma(\mathrm{Pow}\{3,5,7,13\};1)\) is 111, and the largest missing integer in \(\Sigma(\mathrm{Pow}\{3,6,7,13,21\};1)\) is 16. \ldots{} For example, the largest missing integer in \(\Sigma(\mathrm{Pow}(\{3,4,5\};1))\) is 78.''
+\end{quote}
+
+\begin{proposition}\label{prop:powers}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  (a) \(111=81+27+3\), \(16=13+3\) and \(78=64+9+5\) are representable in the respective sets. So none of the three printed values can be the largest missing integer.
+\item
+  (b) 112, 17 and 79 are not representable, and neither is 581.
+\item
+  (c) Every integer in \([113,10^{10000}]\), \([18,10^{10000}]\), \([80,10^{10000}]\) and \([582,10^{10000}]\) is representable, for the four sets respectively.
+\item
+  (d) For \(\{3,4,5\}\), every integer \(\ge80\) is representable. So 79 is the largest missing integer.
+\end{itemize}
+\end{proposition}
+
+So the printed 111, 16 and 78 are each one less than the true values 112, 17 and 79. The first two (112 and 17) are certified only up to \(10^{10000}\); 79 is proved; see the status line.
+
+\begin{proof}
+
+\begin{itemize}
+\tightlist
+\item
+  (a) and (b) are direct checks.
+\item
+  \emph{Sweep lemma.} Let the terms be ordered \(p_1<p_2<\cdots\) and put \(S_j=p_1+\cdots+p_j\). If the subset sums of \(p_1,\dots,p_j\) contain \([L,S_j-L]\) and \(p_{j+1}\le S_j-2L+1\), then the subset sums of \(p_1,\dots,p_{j+1}\) contain \([L,S_{j+1}-L]\). This holds because \([L,S_j-L]\cup[L+p_{j+1},S_j-L+p_{j+1}]\) is an interval.
+\item
+  \emph{(c).} The script computes the subset sums of all terms \(\le5000\) exactly with a bitset. It then runs the sweep with exact integers through every term up to \(10^{10000}\); the condition never fails.
+\item
+  \emph{(d).} Here \(\sum1/(a-1)=13/12=1+\delta\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Every base \(b\) contributes all its powers below \(p\), and these sum to at least \((p-b)/(b-1)\). Hence \(S_j\ge(1+\delta)p_{j+1}-C\), where \(C=\sum a/(a-1)=49/12\).
+  \item
+    So the sweep condition holds automatically once \(p_{j+1}\ge(C+2L-1)/\delta=1957\) (with \(L=80\)).
+  \item
+    Below 1957 it is verified by the computation.
+  \end{itemize}
+\item
+  For the three sets with \(\sum1/(a-1)=1\) (\(\delta=0\)), the sweep yields only a finite range. The tail needs lower bounds for \(|a^x-b^y|\), which is the role of the Mignotte--Waldschmidt inequality \cite{mignotte-waldschmidt} quoted in the paper.
+\end{itemize}
+\end{proof}
+
+\textbf{Script.} \texttt{code/133-sums-of-distinct-powers.py} (quick 0.05 s to \(10^{60}\); full 0.6 s to \(10^{10000}\)).
+
+\textbf{Relation to the literature.} L-02 checked these sources and found no recomputation of the table:
+
+\begin{itemize}
+\tightlist
+\item
+  the Burr--Erdős--Graham--Li conjecture is Erdős Problem \#124 \cite{erdos-problem-124}; its forum thread and the formal-conjectures Lean file \cite{formal-conjectures} were checked;
+\item
+  OEIS \cite{oeis};
+\item
+  recent preprints (Fan 2026 \cite{fan-2026}; van Doorn 2026 \cite{vandoorn-2026}; Conlon--Fox--Pham 2021 \cite{conlon-fox-pham-2021}).
+\end{itemize}
+
+We found no reference.
+
+\textbf{Status.}
+
+\begin{itemize}
+\tightlist
+\item
+  Values 111, 16, 78: refuted (proof).
+\item
+  79 is the largest missing integer for \(\{3,4,5\}\): proof complete.
+\item
+  112 and 17: computer-verified to \(10^{10000}\). Completeness beyond that needs a diophantine argument, as the paper's own values do.
+\end{itemize}
+
+
+\section{The minimum dominating pair number: \texorpdfstring{$f(\ell)=\frac78\ell+O(\sqrt{\ell\log\ell})$ and $f(11)=11$}{f(l) = 7l/8 + O(sqrt(l log l)) and f(11) = 11} (\#70)}\label{sec:dompair}
+
+\textbf{Setting.} \(N[X]\) is the closed neighbourhood of a vertex set \(X\), and \(DP(G)=\max_{u\ne v}|N[\{u,v\}]|\). \(f(\ell)\) is the minimum of \(DP(G)\) over graphs with \(2\ell\) vertices and \(\binom\ell2\) edges. Deleting edges never increases \(DP\), so ``at least \(\binom\ell2\) edges'' gives the same \(f\).
+
+\textbf{What the paper states.} F. R. K. Chung, R. L. Graham, E. J. Cockayne, D. J. Miller, \emph{On the minimum dominating pair number of a class of graphs}, Caribbean J. Math. 1 (1982) 73--76 \cite{rlg-1982_08_dominating_pair}.
+
+\begin{itemize}
+\tightlist
+\item
+  p.~73: ``The exact determination of \(f(\ell)\) remains an open question.''
+\item
+  pp.~73--74: ``F is regular of degree 5 and one may verify (tediously!) that \(DP(F)=11\).'' F is given by (i) \(K_{2,5}\) on \(A_1,A_2\); (ii) a \(C_5\) on each of \(A_3,A_4,A_5\); (iii) ``the \(C_{15}\) with vertex sequence (8,20,17,19,11,13,10,22,9,16,18,15,12,14,21)''.
+\item
+  p.~74: expansions of F give graphs with ``\(DP(G)=\ell/(1+\alpha/22)\) \ldots{} there exist an infinite number of values of \(\ell\) for which \(f(\ell)\le .954\ell\).''
+\end{itemize}
+
+\begin{theorem}\label{thm:dompair}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  (a) \(f(\ell)\ge\dfrac{(\ell+1)(7\ell-1)}{8\ell}\) for all \(\ell\ge1\).
+\item
+  (b) \(f(\ell)\le\frac78\ell+O(\sqrt{\ell\log\ell})\). Hence \(f(\ell)=\frac78\ell+O(\sqrt{\ell\log\ell})\), compared with the paper's \(\liminf f(\ell)/\ell\le.954\) and \(f(\ell)\le\ell+1\).
+\item
+  (c) \(f(11)=11\), so the paper's \(F\) is optimal.
+\item
+  (d) Erratum: the graph \(F\) as printed has 40 edges with degrees 2, 4 and 5. It is not 5-regular with 55 edges. Adding the 15 edges \((3+j)(8+j)\), \((3+j)(13+j)\), \((3+j)(18+j)\), \(j=0,\dots,4\), gives a 5-regular graph with 55 edges and \(DP=11\). We do not know which completion the authors intended.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}[Proof of (a)]
+Let \(n=2\ell\) and \(e=\binom\ell2\), and let \(u\) have maximum degree \(\Delta\). Put \(D=\Delta+1\ge 2e/n+1=(\ell+1)/2\).
+
+\begin{itemize}
+\tightlist
+\item
+  For \(v\ne u\), \(|N[\{u,v\}]|=D+|N[v]\setminus N[u]|\).
+\item
+  Summing over all \(v\): \(\sum_v|N[v]\setminus N[u]|=\sum_{z\notin N[u]}(d_z+1)\ge(2e+n)-D^2\), because each of the \(D\) vertices of \(N[u]\) has \(d_z+1\le D\).
+\item
+  The term \(v=u\) is 0. So some \(v\) has \(DP\ge h(D):=D+(\ell^2+\ell-D^2)/(2\ell)\) whenever \(D^2\le\ell^2+\ell\); otherwise \(DP\ge D>\ell\).
+\item
+  \(h\) is concave, so on \([(\ell+1)/2,\sqrt{\ell^2+\ell}]\) its minimum is at an endpoint. At the right endpoint \(h(D)=D>\ell\). At the left endpoint \(h((\ell+1)/2)=(\ell+1)(7\ell-1)/(8\ell)<\ell\).
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+At \(\ell=11\) the bound is \(114/11>10\), so \(f(11)\ge11\). The completed \(F\) gives \(f(11)\le11\).
+\end{proof}
+
+\begin{proof}[Proof of (b) (standard)]
+
+\begin{itemize}
+\tightlist
+\item
+  In \(G(2\ell,\frac14)\), the size \(|N[\{u,v\}]|-2\) is \(\mathrm{Bin}(2\ell-2,\frac7{16})\). By Chernoff bounds and a union bound over the \(\binom{2\ell}2\) pairs, w.h.p. every pair has \(|N[\{u,v\}]|\le\frac78\ell+O(\sqrt{\ell\log\ell})\).
+\item
+  The edge count has mean \(\binom\ell2+\ell/4\) and standard deviation \(\Theta(\ell)\), so it is at least \(\binom\ell2\) with probability bounded away from 0. Then delete edges down to exactly \(\binom\ell2\). (Alternatively, take \(p=\frac14+\ell^{-1/2}\).)
+\item
+  The convergence is slow: at \(\ell=200,800,1500\) one sample gives \(DP/\ell=1.095,\ 0.988,\ 0.970\).
+\item
+  At moderate \(\ell\), quasi-random graphs do better. The quartic-residue Cayley graph on \(\mathbb F_{137}\), plus one vertex joined to 17 vertices (\(2\ell=138\), exactly \(\binom{69}2\) edges), has \(DP=65=0.942\,\ell\).
+\end{itemize}
+\end{proof}
+
+\textbf{Script.} \texttt{code/70-dominating-pair.py} (quick 3.3 s, full 23 s). It also checks the lower bound by brute force on random small graphs of every density.
+
+\textbf{Relation to the literature.} L-02: OpenAlex records 0 citations of the paper. Other ``dominating pair'' papers use the term in different senses. We found no reference.
+
+\textbf{Status.} (a), (c), (d): proof complete. (b): proof complete (a standard probabilistic argument). The second-order term of \(f(\ell)\) is open.
+
+
+\section{Routing permutations on trees: the extremal trees at \texorpdfstring{$n=6$}{n = 6} (\#123)}\label{sec:routing}
+
+\textbf{Setting.} Pebbles sit on the vertices of \(G\). In one step, the pebbles at the ends of each edge of a matching are swapped. \(rt(G)\) is the maximum, over all target permutations, of the least number of steps needed.
+
+\textbf{What the paper states.} N. Alon, F. R. K. Chung, R. L. Graham, \emph{Routing permutations on graphs via matchings}, SIAM J. Discrete Math. 7 (1994) 513--530 \cite{rlg-1994_04_routing}, p.~517:
+
+\begin{quote}
+``Conjecture. For any tree \(T_n\) on \(n\) vertices, \(rt(T_n)\le\lfloor 3(n-1)/2\rfloor\). Furthermore, we suspect that the equality can only be achieved when the tree is the star \(S_n\) on \(n\) vertices.''
+\end{quote}
+
+L-03 records that Li, Lu and Yang (SIAM J. Discrete Math. 24 (2010) 1482--1494 \cite{li-lu-yang-2010}, p.~1483) restate this as ``rt\((T_n)\le\lfloor3(n-1)/2\rfloor\), and equality holds if and only if \(T_n\) is a star or \(P_4\)''.
+
+\begin{proposition}\label{prop:routing}
+Every tree with \(n\le8\) vertices satisfies \(rt(T)\le\lfloor3(n-1)/2\rfloor\) (47 trees with \(2\le n\le8\)). Equality holds exactly for:
+
+\begin{itemize}
+\tightlist
+\item
+  the stars;
+\item
+  \(P_4\);
+\item
+  at \(n=6\), the spider \(S(2,1,1,1)\) (a vertex of degree 4 with one edge subdivided);
+\item
+  at \(n=6\), the double star \(S(2,2)\) (two adjacent vertices, each with two leaves).
+\end{itemize}
+
+So both the ``only the star'' suspicion and the ``iff star or \(P_4\)'' form are false. Both \(n=6\) trees have \(rt=7\).
+\end{proposition}
+
+\textbf{Explicit counterexamples.} Label the spider with edges \(01,02,03,04,45\). The permutation \((0\,4)(1\,2)(3\,5)\) needs 7 steps. Label the double star with edges \(01,02,03,34,35\). The permutation \((0\,3)(1\,4\,2\,5)\) needs 7 steps. Each claim is checked by a breadth-first search over the 720 permutations, which a reader can rerun in a fraction of a second.
+
+\textbf{Certificate.} Every step is an involution, so \(rt(G)\) is the eccentricity of the identity in the Cayley graph of \(S_n\) generated by the nonempty matchings of \(G\). The script computes this by breadth-first search.
+
+\begin{itemize}
+\tightlist
+\item
+  Trees are generated from Prüfer sequences and reduced to isomorphism classes by a centre-rooted canonical form. The counts are \(1,1,1,2,3,6,11,23\) for \(n=1,\dots,8\).
+\item
+  For \(n=8\), each search covers \(8!=40320\) permutations.
+\item
+  The script also confirms \(rt(Q_3)=4\) (the paper: \(4\le rt(Q_3)\le5\)).
+\end{itemize}
+
+\textbf{Script.} \texttt{code/123-routing-trees.py} (quick 0.8 s, \(n\le7\); full 22 s, \(n\le8\) and \(Q_3\)).
+
+\textbf{Relation to the literature (L-03).}
+
+\begin{itemize}
+\tightlist
+\item
+  \(rt(Q_3)=4\) is known: Li--Lu--Yang 2010 proved it by computer.
+\item
+  \(P_4\) being extremal is acknowledged in their restatement.
+\item
+  L-03 found no report of the two \(n=6\) trees, nor any published exhaustive check of the tree conjecture for \(n\le8\). For the \(n=6\) trees, we found no reference.
+\end{itemize}
+
+\textbf{Status.} Computer-verified (exhaustive for \(n\le8\)). The tree conjecture itself remains open; the best general bound noted in L-03 is Zhang's \(3n/2+O(\log n)\) (1999) \cite{zhang-1999}.
+
+\section{Primitive graphs of every girth (Graham 1970, question 5)}\label{sec:girth}
+
+\textbf{Setting.} A \emph{cutset} of a connected graph \(G\) is a minimal set of edges whose removal disconnects \(G\). It is \emph{simple} if no two of its edges share a vertex. Equivalently, \(G\) has a simple cutset iff it has a \emph{matching cut}: a partition \(V=A\sqcup B\) with \(A,B\neq\emptyset\) in which every vertex has at most one neighbour on the other side. \(G\) is \emph{decomposable} if it has a simple cutset. It is \emph{primitive} if it is indecomposable but every proper subgraph is decomposable (disconnected graphs count as decomposable, through the empty cutset). It is \emph{completely decomposable} (CD) if every subgraph is decomposable. Let \(W(k)=\sum_{j\le k}w(j)\), where \(w(j)\) is the binary digit sum.
+
+\textbf{What the papers state.}
+
+\begin{itemize}
+\tightlist
+\item
+  R. L. Graham, \emph{On primitive graphs and optimal vertex assignments}, Ann. New York Acad. Sci. (1970), 170--186 \cite{rlg-1970_04_primitive_graphs}.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Theorem 2, p.~176: ``Let \(G\) be a completely decomposable graph with \(n\) vertices. Then \(|E(G)|\le W(n-1)\).''
+  \item
+    Fact 1, p.~173: ``If \(G\) is not completely decomposable then \(G\) contains a primitive subgraph.''
+  \item
+    §VII, question 5, pp.~185--186, checked on the page image: ``Can a primitive graph have smallest cycle length \(\ge k\)? At present, the answer is known to be in the affirmative only for \(k\le 4\).''
+  \end{itemize}
+\item
+  M. R. Garey, R. L. Graham, \emph{On cubical graphs}, J. Combin. Theory B 18 (1975), 84--95 \cite{rlg-1975_01_cubical}.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Theorem 4, p.~93: ``For any \(m\), there exist bipartite critical graphs with smallest circuit having length \(>m\).''
+  \item
+    Its proof takes an Erdős graph with \(cn^{1+\epsilon_m}\) edges and girth \(>m\), forms its bipartite double cover, and applies Fact 2 (p.~86), which is the 1970 edge bound restricted to cubical graphs.
+  \item
+    p.~87 recalls primitive graphs from {[}7{]} = the 1970 paper. Neither paper relates Theorem 4 to question 5.
+  \end{itemize}
+\end{itemize}
+
+\begin{theorem}\label{thm:girth}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  (a) For every \(g\) there is a primitive graph of girth \(\ge g\).
+\item
+  (b) The graph \(G_{24}\) (24 vertices, 40 edges, girth 6) and the graph \(G_{76}\) (76 vertices, 135 edges, girth 8), whose edge lists are in \texttt{34-primitive-girth.py}, are primitive.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(G_{24}\) is a subgraph of the incidence graph of \(PG(2,3)\).
+  \item
+    \(G_{76}\) is a subgraph of the incidence graph of the generalized quadrangle \(W(3)\).
+  \end{itemize}
+\item
+  (c) No primitive graph of girth \(\ge 6\) has at most 18 vertices. This is an exhaustive computer search. Hence the least order of a primitive graph of girth \(\ge 6\) lies in \([19,24]\).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+
+(a) The argument of the 1975 Theorem 4 works for \(\mathcal D\) (the CD graphs) as it stands:
+
+\begin{itemize}
+\tightlist
+\item
+  Take any graph \(G\) on \(n\) vertices with girth \(\ge g\) and more than \(W(n-1)\sim\frac12 n\log_2 n\) edges. Such graphs exist: Erdős (1959) \cite{erdos-1959} gives \(cn^{1+\epsilon}\) edges for every girth.
+\item
+  By the 1970 Theorem 2, \(G\) is not CD.
+\item
+  By Fact 1, \(G\) contains a primitive subgraph \(H\).
+\item
+  A forest is CD, since any edge of a tree is a simple cutset. So \(H\) contains a cycle, and \(\mathrm{girth}(H)\ge\mathrm{girth}(G)\ge g\).
+\end{itemize}
+
+The double cover used in 1975 is not needed. For girth 6 an explicit \(G\) is the incidence graph of \(PG(2,q)\) with \(q\ge5\): for \(q=5\) it has 62 vertices and \(186>W(61)=181\) edges.
+
+(b) A connected \(G\) is primitive iff (i) it has no matching cut and (ii) \(G-e\) is CD for every edge \(e\). Condition (ii) suffices because every proper subgraph of \(G\) lies in some \(G-e\).
+
+CD is tested recursively. A graph is CD iff every component with \(\ge2\) vertices has a matching cut \((A,B)\) such that \(G[A]\) and \(G[B]\) are CD. Any matching cut will do: a connected subgraph meeting both \(A\) and \(B\) is disconnected by the crossing edges it contains, and these form a matching.
+
+The matching-cut search seeds each edge in turn as a crossing edge. It then propagates the forced rules:
+
+\begin{itemize}
+\tightlist
+\item
+  a vertex with two neighbours on one side goes to that side;
+\item
+  once a vertex has its one neighbour across, all its other neighbours go to its own side;
+\item
+  edges already refuted as crossing edges must keep their endpoints together.
+\end{itemize}
+
+After propagation it branches. Validation:
+
+\begin{itemize}
+\tightlist
+\item
+  the search agrees with brute force over all bipartitions on 1500 random graphs;
+\item
+  the primitivity test agrees with the literal definition (all vertex and edge subsets) on small graphs.
+\end{itemize}
+
+Results:
+
+\begin{itemize}
+\tightlist
+\item
+  \(G_{76}\) has no matching cut, and all 135 graphs \(G_{76}-e\) are CD. This takes 1.3 s.
+\item
+  Both embeddings into the incidence geometries are found by a subgraph search that is checked edge by edge.
+\item
+  An independent C verifier (V-01) gave the same verdicts. For \(G_{24}\) it also brute-forced all \(2^{23}\) bipartitions.
+\end{itemize}
+
+(c) The search uses the C enumerator of V-01, which the script compiles and runs with \texttt{-\/-census} / \texttt{-\/-census18}.
+
+\begin{itemize}
+\tightlist
+\item
+  A primitive graph is 2-connected. If it had a cut vertex \(v\), a matching cut of one block, with the other block put on \(v\)'s side, would be a matching cut of \(G\).
+\item
+  So \(G-v\) is connected and CD, for every \(v\).
+\item
+  The enumerator therefore grows all connected CD graphs of girth \(\ge6\) one vertex at a time, deduplicates them by a canonical form, and tests every extension by one vertex for primitivity.
+\item
+  The canonical form reproduces OEIS counts of connected graphs (\(n\le 8\)) and of connected triangle-free graphs (\(n\le10\)).
+\item
+  Search space: for 18 vertices, the bases are the 2,507,031 connected CD graphs of girth \(\ge6\) on 17 vertices, and there are 239,948,800 candidate extensions. The 18-vertex step in turn yields 14,303,312 connected CD graphs of girth \(\ge6\) on 18 vertices; this is the number that verification run V-01 had quoted, by a slip, as the base count (re-run 2026-12-21: 2,507,031 on 17 and 14,303,312 on 18 vertices). Run time: about 5 min to 17 vertices and 33 min to 18 vertices (re-run for this note).
+\item
+  No primitive graph was found.
+\end{itemize}
+\end{proof}
+
+\textbf{Relation to the literature.}
+
+\begin{itemize}
+\tightlist
+\item
+  Graham's decomposable graphs are graphs with a matching cut. Primitive graphs are minimal ``immune'' graphs (graphs without a matching cut).
+\item
+  Feghali, Lucke, Paulusma and Ries (\emph{Matching cuts in graphs of high girth and H-free graphs}, ISAAC 2023; arXiv:2212.12317) \cite{feghali-2023}, Lemma 5, construct immune 14-regular bipartite graphs of girth \(\ge g\) for every \(g\), from Ramanujan graphs. A minimal connected immune subgraph of one of these is primitive, so (a) also follows from their lemma.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    They credit matching cuts to Graham 1970.
+  \item
+    They do not mention question 5.
+  \end{itemize}
+\item
+  Bouwer and LeBlanc (1972) \cite{bouwer-leblanc-1972} answer the 1970 regular-edge question, not this one.
+\item
+  For the explicit graphs in (b) and the bounds in (c), we found no reference.
+\end{itemize}
+
+\textbf{Status.} (a) proof complete, from Graham's own 1970 and 1975 papers. (b) computer-verified, with two independent implementations. (c) computer-verified (exhaustive to 18 vertices); the exact least order is open.
+
+
+\section{Two integral double stars with a common eigenvalue (Graham 1980)}\label{sec:doublestars}
+
+\textbf{Setting.} The double star \(S_{m,n}\) has two adjacent centres of degrees \(m+1\) and \(n+1\); all its other vertices are leaves. Its characteristic polynomial is \(x^{m+n-2}(x^4-(m+n+1)x^2+mn)\). So it is integral iff
+
+\[m+n+1=a^2+b^2,\qquad mn=a^2b^2 \qquad (1)\]
+
+for integers \(0\le a<b\), with eigenvalues \(0,\pm a,\pm b\). With \(A=b-a\) and \(B=b+a\), (1) is equivalent to \((A^2-1)(B^2-1)=C^2\).
+
+\textbf{What the paper states.} R. L. Graham, \emph{On a Diophantine equation arising in graph theory}, Europ. J. Combin. 1 (1980), 107--112 \cite{rlg-1980_09_diophantine}.
+
+\begin{itemize}
+\tightlist
+\item
+  The Theorem (p.~110) states: all solutions are \(A=T_m(x)\), \(B=T_n(x)\), with Chebyshev polynomials \(T_k\).
+\item
+  p.~111 (page image): ``No example is currently known of two non-trivial solutions \((a,b)\) and \((a,b')\) with \(b\ne b'\).''
+\item
+  Earlier on p.~111 the paper glosses non-trivial as ``(i.e.~with \(a<b\))''. Under that reading the sentence is false for trivial reasons. \(A=1\) gives \(C=0\) and \(m=n=a(a+1)\) for every \(a\), so \((12,13)\) and the listed \((12,14)\) already share \(a=12\).
+\item
+  The paper's list of ``first few non-trivial solutions'' (\(3\cdot48=12^2\), \ldots) consists exactly of solutions with \(m\ne n\). We therefore read non-trivial as \(m\ne n\), i.e.~\(A\ge2\).
+\end{itemize}
+
+\begin{proposition}\label{prop:doublestars}
+For \(a=332640\), the pairs \((a,b)=(332640,332695)\) and \((332640,333217)\) both solve (1) with \(m\neq n\):
+
+\begin{center}\normalfont\small
+\begin{tabular}{llll}
+\toprule
+\(b\) & \((m,n)\) & \(A\) & \(B\) \\
+\midrule
+332695 & \((110649372624,\ 110685960000)\) & \(55=T_1(55)\) & \(665335=T_3(55)\) \\
+333217 & \((110649369888,\ 111033568800)\) & \(577=T_2(17)\) & \(665857=T_4(17)\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So \(S_{110649372624,\,110685960000}\) and \(S_{110649369888,\,111033568800}\) are integral trees sharing the eigenvalue \(\pm332640\).
+
+Among all \(513{,}516\) non-trivial solutions with \(b\le10^{12}\), this is the only value of \(a\) that occurs with two different \(b\).
+\end{proposition}
+
+\begin{proof}[Proof or certificate]
+The coincidence can be checked by hand:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\tfrac12(T_3(x)-T_1(x))=2x(x^2-1)\) at \(x=55\) gives \(2\cdot54\cdot55\cdot56=332640\);
+\item
+  \(\tfrac12(T_4(y)-T_2(y))=(4y^2-1)(y^2-1)\) at \(y=17\) gives \(33\cdot35\cdot16\cdot18=332640\);
+\item
+  in both cases \(332640=2^5\cdot3^3\cdot5\cdot7\cdot11\).
+\end{itemize}
+
+Since \(17=T_2(3)\), the second solution is also \((T_4(3),T_8(3))\). This is the many-to-one generation through \(T_{rs}=T_r\circ T_s\) that the paper notes on p.~111.
+
+Algorithm (\texttt{60-double-stars.py}):
+
+\begin{enumerate}
+\tightlist
+\item
+  For each \(x\ge2\) with \(T_2(x)\le 2\cdot10^{12}\), list \(T_1(x),T_2(x),\dots\le 2\cdot10^{12}\).
+\item
+  Take all pairs \(A=T_i(x)<B=T_j(x)\) with \(A+B\) even and \(b=(A+B)/2\le10^{12}\).
+\item
+  Recover \((m,n)\) by an exact integer square root, deduplicate \((a,b)\), and group by \(a\).
+\end{enumerate}
+
+The script also checks:
+
+\begin{itemize}
+\tightlist
+\item
+  completeness of the Chebyshev description against brute force for \(2\le A<B\le1500\);
+\item
+  the characteristic polynomial of \(S_{m,n}\), exactly (Faddeev--LeVerrier), for small \(m,n\).
+\end{itemize}
+
+Run time: 3 s.
+\end{proof}
+
+\textbf{Relation to the literature.}
+
+\begin{itemize}
+\tightlist
+\item
+  Brouwer's integral-trees page \cite{brouwer-integral-trees} and \emph{Small integral trees} (EJC 15, 2008) \cite{brouwer-2008} restate Graham's Chebyshev solution. They do not discuss double stars sharing an eigenvalue.
+\item
+  The pair does not appear in OEIS \cite{oeis}.
+\item
+  We found no reference.
+\end{itemize}
+
+\textbf{Status.} The example is proved (it can be checked by hand). Uniqueness is computer-verified for \(b\le10^{12}\). Whether there are infinitely many such coincidences is open.
+
+
+\section{Density of sets without three collinear unit-spaced points in the simplicial lattice (Erdős et al.~1973)}\label{sec:simplicial}
+
+\textbf{Setting.} Let \(v_1,\dots,v_m\) be unit vectors with \(v_i\cdot v_j=\frac12\), and let \(S_{m,n}=\{\sum i_jv_j:1\le i_j\le n\}\). In the coordinates \(i\), \(|x|^2=Q(i)=\sum i_k^2+\sum_{k<l}i_ki_l\). Let \(K\) be three collinear points at mutual distance 1.
+
+\textbf{What the paper states.} P. Erdős, R. L. Graham, P. Montgomery, B. L. Rothschild, J. Spencer, E. G. Straus, \emph{Euclidean Ramsey theorems II}, Colloq. Math. Soc. János Bolyai 10 (1973) \cite{rlg-1973_04_euclidean_ramsey_ii}, p.~542, from the page image:
+
+\begin{itemize}
+\tightlist
+\item
+  For \(m=2\), \(S=\{iv_1+jv_2: i-j\not\equiv0 \pmod 3\}\) has no \(K'\) congruent to \(K\), and \(|S|=\frac23n^2\) (asymptotically in \(n\)).
+\item
+  ``It is undecided whether there is such a set with \(2/3n^m\) points in the lattice \(S_{m,n}\).''
+\item
+  p.~543: ``we know that we can find a set \(S\) with more than \((1/4)n^m\) points containing no \(K'\) congruent to \(K\).''
+\end{itemize}
+
+\begin{theorem}\label{thm:simplicial}
+Let \(f_m(n)\) be the largest size of a \(K\)-free subset of \(S_{m,n}\).
+
+\begin{itemize}
+\tightlist
+\item
+  (a) For \(m\ge3\): \(f_m(n)\le n^{m-3}\big(\tfrac7{12}(n-3)^2(n-2)+16n^2\big)\le\tfrac7{12}n^m+16n^{m-1}\). In particular \(f_m(n)<\frac23n^m\) for \(n\ge192\), so the answer to the 1973 question is no for every \(m\ge3\), even asymptotically.
+\item
+  (b) \(f_m(n)\ge(\frac13-o(1))n^m\) for every \(m\).
+\item
+  (c) \(f_3(n)\ge(\frac{14}{27}-o(1))n^3\).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+
+\emph{Unit vectors.} \(Q(d)=1\) exactly for the \(m(m+1)\) roots \(\pm e_k\), \(\pm(e_k-e_l)\) (checked for \(m\le5\)). So the copies of \(K\) are the triples \(\{x,x+d,x+2d\}\) with \(d\) a root.
+
+(a), case \(m=3\).
+
+\begin{itemize}
+\tightlist
+\item
+  An exhaustive branch-and-bound shows that a \(K\)-free subset of the \(4\times4\times3\) box \([0,3]^2\times[0,2]\) has at most 28 points. A 28-point example is printed by the script. The bound uses the 16 columns along \(e_3\), each a copy of \(K\) that can hold at most 2 points.
+\item
+  Take the \((n-3)^2(n-2)\) translates of the box inside \([1,n]^3\). Every point with \(4\le x_1,x_2\le n-3\) and \(3\le x_3\le n-2\) lies in exactly 48 of them. The remaining points number \(16n^2-84n+144\).
+\item
+  Double counting gives \(48(|S|-16n^2+84n-144)\le 28(n-3)^2(n-2)\).
+\end{itemize}
+
+(a), case \(m>3\). \(S_{m,n}\) is a disjoint union of \(n^{m-3}\) translates of \(S_{3,n}\) (fix \(i_4,\dots,i_m\)). The roots of each translate are roots of \(S_{m,n}\), so every section of a \(K\)-free set is \(K\)-free.
+
+(b) Colour \(x\) by \(Q(x)\bmod 3\). For a root \(d\), put \(t=Q(x+d)-Q(x)-1\in\mathbb Z\). Then \(Q(x\pm d)=Q(x)\pm t+1\). A monochromatic \(\{x-d,x,x+d\}\) would need \(1+t\equiv1-t\equiv0\pmod 3\), i.e.~\(2\equiv0\), which is impossible. So each colour class is \(K\)-free, and the largest one has \(\ge n^m/3\) points.
+
+(c) The 14-point set
+\(E=\{000,001,010,011,101,102,110,112,120,121,200,202,220,222\}\subset\mathbb Z_3^3\)
+meets no line of \(\mathbb Z_3^3\) in the six root directions. Since roots are non-zero mod 3, its periodic lift is \(K\)-free, with density \(14/27\). Exhaustive search shows that 14 is the maximum on the torus.
+
+Script: \texttt{24-simplicial-lattice.py}, 0.6 s.
+\end{proof}
+
+\textbf{Relation to the literature.} The \(\ell_3\) Euclidean Ramsey literature (Arman--Tsaturian 2017 \cite{arman-tsaturian-2017}; Conlon--Wu 2023 \cite{conlon-wu-2023}; Führer--Tóth \cite{fuhrer-toth}; Currier--Moore--Yip \cite{currier-moore-yip}) studies 2-colourings of \(\mathbb E^n\), not densities in the \(A_m\) lattice. We found no reference.
+
+\textbf{Status.} Proof complete; the finite step (the maximum 28 on the box) is computer-verified. The true density is open: it lies in \([\frac{14}{27},\frac7{12}]\) for \(m=3\) and in \([\frac13,\frac7{12}]\) for \(m\ge4\).
+
+
+\section{\texorpdfstring{The deviation of a tournament: \(\rho=1/3\) (Chung--Graham 1991)}{The deviation of a tournament: rho = 1/3 (Chung--Graham 1991)}}\label{sec:tournament}
+
+\textbf{Setting.} A tournament on \(N\), \(|N|=n\), is given by \(\mu:N^2\to\{\pm1\}\) with \(\mu(x,y)=-\mu(y,x)\) for \(x\ne y\) and \(\mu(x,x)=1\). Write \(M=I+S\), with \(S\) skew-symmetric and \(\pm1\) off the diagonal.
+
+\textbf{What the paper states.} F. R. K. Chung, R. L. Graham, \emph{Quasi-random set systems}, J. Amer. Math. Soc. 4 (1991), 151--196 \cite{rlg-1991_01_quasi_set} (page images checked):
+
+\begin{itemize}
+\tightlist
+\item
+  (10.1), p.~184: \(\operatorname{dev}T:=n^{-4}\sum_{v_0,v_1,v_2,v_3}\mu_T(v_0,v_1)\mu_T(v_1,v_2)\mu_T(v_2,v_3)\mu_T(v_3,v_0)\).
+\item
+  p.~185: ``dev \(T\) is always bounded strictly below 1. The exact value of \(\rho:=\sup_T\operatorname{dev}T\) is not known, although it can be shown that \(\frac13\le\rho\le\frac{11}{12}\).''
+\end{itemize}
+
+The ledger attributed the definition to \emph{Quasi-random tournaments} (1991) \cite{rlg-1991_03_quasi_tournaments}. That paper has no deviation; it is (10.1) of the set-systems paper.
+
+\begin{theorem}\label{thm:tournament}
+Let \(N_{so}\) (\(N_{si}\)) be the number of 4-sets that induce a vertex beating (beaten by) a directed 3-cycle. Then
+
+\[n^4\operatorname{dev}T=\frac{n(n-1)(n-2)(n-3)}3+n(n-1)(2n-9)+n-32\,(N_{so}+N_{si}).\]
+
+Hence, for \(n\ge2\),
+
+\[\max_{|T|=n}\operatorname{dev}T=\frac13-\frac{22}{3n^2}+\frac8{n^3}<\frac13.\]
+
+The maximum is attained exactly by the tournaments with \(N_{so}=N_{si}=0\), i.e.~those in which every in- and out-neighbourhood is transitive; transitive tournaments are examples. Consequently \(\rho=\sup_{n\ge2,T}\operatorname{dev}T=\frac13\), and the supremum is not attained.
+
+The one-vertex tournament has \(\operatorname{dev}=1\) and must be excluded. For the record, the maxima for \(n=2,\dots,6\) are \(-\frac12,-\frac5{27},0,\frac{13}{125},\frac16\).
+\end{theorem}
+
+\begin{proof}
+
+\begin{itemize}
+\tightlist
+\item
+  \(n^4\operatorname{dev}T=\operatorname{tr}(I+S)^4\), and \(\operatorname{tr}S=\operatorname{tr}S^3=0\) because \(S\) is skew-symmetric.
+\item
+  \(\operatorname{tr}S^2=-n(n-1)\), so \(\operatorname{tr}M^4=n-6n(n-1)+\operatorname{tr}S^4\).
+\item
+  \(S^2\) is symmetric, so \(\operatorname{tr}S^4=\sum_{a,c}(S^2)_{ac}^2\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    The diagonal terms give \(n(n-1)^2\).
+  \item
+    For \(a\ne c\), expanding \((\sum_bS_{ab}S_{bc})^2\) gives \(n(n-1)(n-2)\) from \(b=d\), plus the sum over ordered distinct \((a,b,c,d)\) of \(S_{ab}S_{bc}S_{cd}S_{da}\), using \(S_{ad}S_{dc}=S_{cd}S_{da}\).
+  \end{itemize}
+\item
+  Each 4-set contributes 8 times the sum of the signs of its three Hamiltonian 4-cycles. That sum is \(+1\) for the transitive and the strong 4-tournament, and \(-3\) for source+\(C_3\) and sink+\(C_3\) (direct check of the four types).
+\item
+  Collecting terms, with \(8\binom n4=\frac{n(n-1)(n-2)(n-3)}3\), gives the identity.
+\item
+  The maximum follows from the identity, and \(\frac{22}{3n^2}>\frac8{n^3}\) for \(n\ge2\).
+\end{itemize}
+
+\texttt{112-tournament-deviation.py} checks:
+
+\begin{itemize}
+\tightlist
+\item
+  the identity on all labelled tournaments with \(n\le6\) (32,768 at \(n=6\));
+\item
+  the identity on random tournaments with \(n\le14\);
+\item
+  the formula on transitive tournaments with \(n=10,30,60\).
+\end{itemize}
+
+Run time: 2.5 s.
+\end{proof}
+
+\textbf{Relation to the literature.}
+
+\begin{itemize}
+\tightlist
+\item
+  Even-cycle forcing and maximum cycle counts in tournaments are studied by Kalyanasundaram--Shapira \cite{kalyanasundaram-shapira}, Bucić--Long--Shapira--Sudakov \cite{bucic-long-shapira-sudakov}, Grzesik--Král'--Lovász--Volec \cite{grzesik-kral-lovasz-volec} and Linial--Morgenstern \cite{linial-morgenstern}. None of them states \(\rho\) or the identity.
+\item
+  The extremal (locally transitive) tournaments appear in flag-algebra work that we did not check exhaustively.
+\item
+  We found no reference. The computation is short and may be folklore.
+\end{itemize}
+
+\textbf{Status.} Proof complete.
+
+
+\section{A juggling interpretation of the drop polynomial of a poset (Buhler--Graham)}\label{sec:juggling}
+
+\textbf{Setting.} \(P\) is a finite poset with \(|P|=n\), and \(G_P\) is its incomparability graph.
+
+\begin{itemize}
+\tightlist
+\item
+  A permutation \(\pi\) of \(P\) has a \emph{drop} at \(x\) if \(\pi(x)<_Px\).
+\item
+  \(\delta_P(k)\) is the number of permutations of \(P\) with \(k\) drops.
+\item
+  Order \(P\times\mathbb Z\) lexicographically: \((x,i)<(y,j)\) iff \(i<j\), or \(i=j\) and \(x<_Py\).
+\item
+  A \emph{pattern} is a bijection \(f(x,i)=(\sigma(x),i+\ell(x))\), with \(\sigma\in\mathrm{Sym}(P)\) and \(\ell:P\to\mathbb Z\), such that \(f(z)>z\) for all \(z\) (every throw lands strictly later).
+\item
+  Its number of balls is \(\sum_x\ell(x)\). This equals the number of arrows \(z\mapsto f(z)\) crossing any down-set cut of \(P\times\mathbb Z\), so it is intrinsic.
+\end{itemize}
+
+\textbf{What the papers state.}
+
+\begin{itemize}
+\tightlist
+\item
+  J. Buhler, R. L. Graham, \emph{A note on the binomial drop polynomial of a poset}, J. Combin. Theory A 66 (1994), 321--326 \cite{rlg-1994_02_poset}. Remark 4, p.~325: ``Although we can give a natural interpretation of (1) as counting so-called `site swap' juggling patterns for certain `time' posets \((P,\prec)\), we are still not able to do this for an arbitrary poset.''
+\item
+  J. Buhler, R. Graham, \emph{Juggling patterns, passing, and posets} (book chapter, 2004), 99--116 \cite{rlg-2004_05_juggling} (page images checked):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    p.~113: ``we don't as yet have a juggling interpretation for permutations on posets.''
+  \item
+    Theorem 12, p.~115: \(\sum_k\delta_P(k)\binom{b+k}n=\chi_{G_P}(b)\).
+  \item
+    The display on p.~114 prints \(\binom{b+k}{k}\) in place of \(\binom{b+k}{n}\). This is a misprint; Theorem 12 has \(n\).
+  \end{itemize}
+\end{itemize}
+
+\begin{proposition}\label{prop:juggling}
+For every finite poset \(P\) and every integer \(b\ge0\), the number of patterns on \(P\times\mathbb Z\) with at most \(b\) balls is \(\chi_{G_P}(b)\).
+
+For the chain this is the classical count \(b^n\), in the form ``throws \(\ge1\), at most \(b\) balls''. The map \(h\mapsto h-1\) turns it into ``throws \(\ge0\), fewer than \(b\) balls''. For the double chain it gives the \(b^n(b-1)^n\) of p.~113, read as ``at most \(b\) balls''.
+\end{proposition}
+
+\begin{proof}
+
+\begin{enumerate}
+\tightlist
+\item
+  Fix \(\sigma\) and let \(r(\sigma)=\#\{x:x<_P\sigma(x)\}\).
+\item
+  The condition \(f(x,i)>(x,i)\) says \(\ell(x)\ge0\) when \(x<_P\sigma(x)\), and \(\ell(x)\ge1\) otherwise.
+\item
+  Substituting \(\ell'=\ell-[x\not<_P\sigma(x)]\ge0\), the number of \(\ell\) with \(\sum\ell\le b\) is the number of \(\ell'\in\mathbb Z_{\ge0}^n\) with \(\sum\ell'\le b-n+r\). That number is \(\binom{b+r}{n}\), which is 0 when \(b+r<n\).
+\item
+  Since \(x<_P\sigma(x)\) iff \(\sigma^{-1}\) has a drop at \(\sigma(x)\), \(r(\sigma)\) is the number of drops of \(\sigma^{-1}\).
+\item
+  Summing over \(\sigma\) and applying Theorem 12 finishes the proof.
+\end{enumerate}
+
+\texttt{151-poset-juggling.py} checks:
+
+\begin{itemize}
+\tightlist
+\item
+  the statement by literal enumeration of \((\sigma,\ell)\), compared with brute-force colourings of \(G_P\) and with Theorem 12's sum, in 315 cases (random posets with \(n\le5\), \(b\le4\), plus chain, antichain and double chain);
+\item
+  the cut invariance of the ball count.
+\end{itemize}
+
+Run time: 1 s.
+\end{proof}
+
+\textbf{Relation to the literature.}
+
+\begin{itemize}
+\tightlist
+\item
+  Goldman--Joichi--White (1978) \cite{goldman-joichi-white-1978} imply Theorem 12, as the 1994 note added in proof says.
+\item
+  None of the 15 works citing the 1994 note, scanned by title and abstract, gives a poset juggling model. The one source that may contain it, Bass--Butler (2024 chapter) \cite{bass-butler-2024}, could not be read.
+\item
+  We found no reference.
+\end{itemize}
+
+\textbf{Status.} Proof complete. Whether this is the interpretation the authors had in mind is a judgement; it does meet the stated request, and it specialises to their chain and double-chain cases.
+
+
+\section{\texorpdfstring{Chromatic polynomials that are not drop polynomials, \(n\le6\) (Chung--Graham 1995)}{Chromatic polynomials that are not drop polynomials, n <= 6 (Chung--Graham 1995)}}\label{sec:drop}
+
+\textbf{Setting.}
+
+\begin{itemize}
+\tightlist
+\item
+  For a digraph \(D\) on \(n\) vertices (loops allowed) with board \(B\) (its \(n\times n\) adjacency matrix), Fact 1 and (7) of the paper give \(\Delta(D;x)=C(D;x,1)=\sum_j r_{n-j}(B)\,x^{\underline j}\), where \(r_k\) are the rook numbers and \(x^{\underline{j}}\) is the falling factorial.
+\item
+  For a graph \(G\), \(\chi(G;x)=\sum_ja_j(G)\,x^{\underline j}\), where \(a_j\) is the number of partitions of \(V(G)\) into \(j\) independent sets.
+\item
+  So \(\chi(G)\) is a drop polynomial iff some \(n\times n\) board has \(r_k=a_{n-k}(G)\) for \(k=0,\dots,n\).
+\end{itemize}
+
+\textbf{What the paper states.} F. R. K. Chung, R. L. Graham, \emph{On the cover polynomial of a digraph}, J. Combin. Theory B 65 (1995), 273--290 \cite{rlg-1995_04_cover_polynomial}, §8(b), p.~288 (page image): ``Is it possible to characterize those graphs \(G\) for which \(\chi(G;x)\ne\Delta(D;x)\) for any digraph \(D\)? The only example known of such a graph is \(C_6\), the cycle on 6 vertices (see {[}GJW78{]}). Presumably, \emph{most} graphs are like this.''
+
+\begin{proposition}\label{prop:drop}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  For \(n\le5\), every chromatic polynomial of an \(n\)-vertex graph is a drop polynomial. The numbers of distinct chromatic polynomials are 1, 2, 4, 9, 23.
+\item
+  For \(n=6\), exactly 3 of the 73 distinct chromatic polynomials are not drop polynomials. Each is the chromatic polynomial of a unique graph up to isomorphism:
+\end{itemize}
+
+\begin{center}\normalfont\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.485\linewidth}>{\raggedright\arraybackslash}p{0.183\linewidth}>{\raggedright\arraybackslash}p{0.253\linewidth}}
+\toprule
+graph & edges & required rook vector \((r_0,\dots,r_6)\) \\
+\midrule
+\(C_6\) & 01 02 13 24 35 45 & \((1,9,20,10,1,0,0)\) \\
+\(K_4-e\) on \(\{0,1,2,3\}\) (missing 23) with \(2,3\) joined by the path 2-4-5-3 & 01 02 03 12 13 24 35 45 & \((1,7,11,2,0,0,0)\) \\
+the previous graph plus the edge 04 & 01 02 03 04 12 13 24 35 45 & \((1,6,8,1,0,0,0)\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So \(C_6\) is not the only example on 6 vertices. On the evidence of \(n\le6\) (3 of 73), ``most graphs'' is not yet visible.
+\end{proposition}
+
+\textbf{Certificate.} Algorithm (\texttt{128-drop-polynomials.py}):
+
+\begin{enumerate}
+\tightlist
+\item
+  Compute \((a_j)\) for all \(2^{15}\) labelled graphs on 6 vertices, by enumerating the 203 set partitions.
+\item
+  For each distinct vector, search for a board. Rows are taken by non-increasing row sum. Columns are lexicographically non-increasing: inside each class of columns that agree on the rows placed so far, the next row's bits must not increase.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Both normalisations can be reached simultaneously: sort the rows by row sum, then sort the columns.
+  \item
+    The rook numbers of a partial board never exceed those of the full board, which prunes the search.
+  \end{itemize}
+\item
+  Validation:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    the search finds every rook vector of every board for \(n\le3\);
+  \item
+    every board it finds for \(n\le5\) is re-checked by brute-force rook counting.
+  \end{itemize}
+\end{enumerate}
+
+V-05 obtained the same three graphs with a different board normalisation (doubly lexical orderings). Run time: 4 s.
+
+\textbf{Relation to the literature.}
+
+\begin{itemize}
+\tightlist
+\item
+  Goldman--Joichi--White (1978) \cite{goldman-joichi-white-1978} give \(C_6\).
+\item
+  Chow's thesis \cite{chow-thesis} confirms the identification \(\Delta=\) factorial rook polynomial but lists no non-examples.
+\item
+  The 68 citing papers, scanned by title, contain no classification.
+\item
+  We found no reference. Full texts of the 1978--2000 rook-theory papers were not all available.
+\end{itemize}
+
+\textbf{Status.} Computer-verified (exhaustive for \(n\le6\)). The characterisation question is open.
+
+
+\section{Apollonian root quadruples by height (Graham--Lagarias--Mallows--Wilks--Yan 2003)}\label{sec:apollonian}
+
+\textbf{Setting.}
+
+\begin{itemize}
+\tightlist
+\item
+  A \emph{root quadruple} (Def. 3.2, p.~14) is an integer solution of \((a+b+c+d)^2=2(a^2+b^2+c^2+d^2)\) with \(a+b+c+d>0\), \(a\le0\le b\le c\le d\), and \(a+b+c\ge d\).
+\item
+  Its height is \(H=(a^2+b^2+c^2+d^2)^{1/2}\).
+\item
+  \(N(T)\) is the number of primitive root quadruples with \(H\le T\).
+\end{itemize}
+
+\textbf{What the paper states.} R. L. Graham, J. C. Lagarias, C. L. Mallows, A. R. Wilks, C. H. Yan, \emph{Apollonian circle packings: number theory}, J. Number Theory 100 (2003), 1--45 \cite{rlg-2003_02_appolonian}, §8, question (3), p.~42: ``Concerning root quadruples, what are the asymptotics of the total number of root quadruples having Euclidean height below \(T\)?''
+
+\begin{proposition}\label{prop:apollonian}
+
+(a) Exact counts, including \((0,0,1,1)\):
+
+\begin{center}\normalfont\small
+\begin{tabular}{lllllllll}
+\toprule
+\(T\) & 100 & 200 & 400 & 800 & 1600 & 3200 & 6400 & 12800 \\
+\midrule
+\(N(T)\) & 65 & 241 & 895 & 3477 & 13736 & 54424 & 217017 & 866124 \\
+\(N(T)/T^2\) & .006500 & .006025 & .005594 & .005433 & .005366 & .005315 & .005298 & .0052864 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(b) Under equidistribution of primitive points of the Descartes cone in direction (Duke 1988 \cite{duke-1988}), the asymptotic is
+
+\[N(T)\sim c\,T^2,\qquad c=\frac{3}{2L(2,\chi_{-4})}\cdot\frac{\operatorname{area}(\Omega)}{8\pi}=0.005277919\ldots,\qquad \operatorname{area}(\Omega)=0.0810010125\ldots\]
+
+Counting non-primitive quadruples too gives \(\zeta(2)c=0.008681828\ldots\).
+
+At \(T=12800\), \(N(T)/T^2-c=8.5\cdot10^{-6}\). The excess roughly halves each time \(T\) doubles.
+\end{proposition}
+
+\begin{proof}[Proof and certificate]
+
+\emph{Counts.} For \(a=-n<0\), Theorem 4.1 of the paper (signs as on the page image) gives a bijection between root quadruples and integers \((n,m,d_1,d_2)\) with:
+
+\begin{itemize}
+\tightlist
+\item
+  \(n^2+m^2=d_1d_2\) and \(0\le2m\le d_1\le d_2\);
+\item
+  \((b,c,d)=(d_1+n,\ d_2+n,\ d_1+d_2+n-2m)\);
+\item
+  primitivity iff \(\gcd(n,d_1,d_2)=1\).
+\end{itemize}
+
+The script loops over \(d_1\), \(m\), and the residues \(n\bmod d_1\) with \(n^2\equiv-m^2\). The only primitive root quadruple with \(a=0\) is \((0,0,1,1)\): in the parametrisation (4.1) with \(n=0\), coprime \(d_1\le d_2\) with \(d_1d_2=m^2\) and \(2m\le d_1\) force \(m=d_1=0\).
+
+A second, direct search over \((a,b,c)\) that solves for \(d\) agrees for \(T\le300\). The counts in the ledger and in V-06 are smaller by exactly one, because they omit \((0,0,1,1)\).
+
+\emph{Constant.}
+
+\begin{itemize}
+\tightlist
+\item
+  Put \(W=(a+b+c+d)/2\), and let \(v_\perp\) be the component of \(v=(a,b,c,d)\) orthogonal to \((1,1,1,1)\). The Descartes form is \(2(|v_\perp|^2-W^2)\), so the cone is round and \(H=\sqrt2\,W\).
+\item
+  Root quadruples are the cone points with \(W>0\) whose direction \(\omega=v_\perp/W\in S^2\) lies in the region \(\Omega\) cut out by five small circles.
+\item
+  Theorem 2.2 of the paper counts all primitive Descartes quadruples: \(\sim\frac3{2L(2,\chi_{-4})}T^2\), over both nappes.
+\item
+  Given equidistribution of directions with respect to the \(SO(3)\)-invariant measure, \(N(T)\sim\frac3{2L(2,\chi_{-4})}\cdot\frac12\cdot\frac{\operatorname{area}(\Omega)}{4\pi}T^2\).
+\item
+  \(\operatorname{area}(\Omega)\) is computed by integrating the exact arc length of \(\Omega\) along each latitude. The integration is piecewise Gauss--Legendre between the breakpoints: circle extremes and pairwise circle intersections, with a cosine substitution at the endpoints.
+\item
+  Two different orthonormal frames agree to \(10^{-10}\), and Monte Carlo agrees within its error.
+\item
+  \(\Omega\) has a cusp at the direction of \((0,0,1,1)\). A plain midpoint rule converges unevenly there; at \(10^5\) slices the two frames still disagreed by \(10^{-5}\).
+\end{itemize}
+
+Script: \texttt{157-apollonian-roots.py}. Run time: 4 s with \texttt{-\/-quick} (\(T\le3200\)), 25 s by default (\(T\le12800\)).
+\end{proof}
+
+\textbf{Relation to the literature.}
+
+\begin{itemize}
+\tightlist
+\item
+  The asymptotic form is in P. Sarnak, \emph{Letter to J. Lagarias on integral Apollonian packings} (June 2007) \cite{sarnak-2007}. Sarnak takes up Q.3 explicitly, reduces it to \(w^2=x^2+y^2+z^2\) with \(w\le T/\sqrt2\) and \((x,y,z)/w\) in a spherical region \(F\), and applies Duke's theorem (Invent. Math. 92, 1988). He obtains \(N(T)\sim(\operatorname{area}(F)/4\pi)\,c_1T^2\), without a numerical value.
+\item
+  Sarnak's \emph{Integral Apollonian packings} (Amer. Math. Monthly 2011) \cite{sarnak-2011} cites the letter for this count.
+\item
+  Our contribution is the numerical constant, the primitive/all distinction and the counts. For these we found no reference.
+\item
+  Normalisation, as found by the literature check L-02: taken literally, with \(c_1\) the all-quadruples constant, the letter's displayed formula gives \(2\zeta(2)c\). The letter's own reduction (\(w\le T/\sqrt2\)) supplies the missing factor \(\frac12\). We report this as a probable slip in the display, not as an error in the method.
+\end{itemize}
+
+\textbf{Status.} Counts computer-verified to \(T=12800\). Constant computed to 9 digits. The asymptotic itself rests on the equidistribution theorem (Sarnak 2007, via Duke), not on a proof of ours.
+
+
+\section{\texorpdfstring{A critical (minimal non-cubical) graph with \(e/n>4/3\) (Garey--Graham 1975)}{A critical (minimal non-cubical) graph with e/n > 4/3 (Garey--Graham 1975)}}\label{sec:cubical}
+
+\textbf{Setting.}
+
+\begin{itemize}
+\tightlist
+\item
+  \(G\) is \emph{cubical} if it has an embedding into a hypercube \(Q(N)\): an injective vertex map that sends edges to edges, not necessarily isometric (p.~85).
+\item
+  \(G\) is \emph{critical} if it is not cubical but all its proper subgraphs are (p.~86). Equivalently: \(G\) is connected, not cubical, and \(G-e\) is cubical for every edge \(e\).
+\end{itemize}
+
+\textbf{What the paper states.} Garey--Graham 1975 \cite{rlg-1975_01_cubical} (as in \cref{sec:girth}), from the page images:
+
+\begin{itemize}
+\tightlist
+\item
+  p.~90, after Theorem 2 (\(e/n\le W(n-2)/(n-2)\)): ``However, all known critical graphs with \(n\) vertices and \(e\) edges have \(e/n<4/3\).''
+\item
+  Question (5), p.~94: ``Let \(G\in\mathscr C\) with \(n\) vertices and \(e\) edges. Can \(e/n\) exceed 4/3? Is \(e/n\) unbounded? Can \(e/n\) exceed \(c\log n\) for some \(c>0\) independent of \(n\)? (cf.~Theorem 2)''
+\end{itemize}
+
+\begin{proposition}\label{prop:cubical}
+The graph \(G_{13}\) on vertices \(0,\dots,12\) is critical. It has 13 vertices, 18 edges, and \(e/n=18/13>4/3\). Its edges are
+
+01 02 0‑10 17 23 34 39 45 56 58 5‑10 67 6‑12 78 79 8‑11 9‑12 10‑11
+
+Its images under the paper's transformation \(T\) (Theorem 1: \(+3\) vertices, \(+4\) edges) with 16 and 19 vertices, and with 22 vertices by default, are also critical. They have \(e/n=22/16\) and \(26/19\), still above \(4/3\).
+\end{proposition}
+
+\begin{proof}[Proof that \(G_{13}\) is not cubical]
+
+The structure:
+
+\begin{itemize}
+\tightlist
+\item
+  \(G_{13}\) contains the ladder of three squares \(10\,11\,8\,5\), \(5\,8\,7\,6\) and \(6\,7\,9\,12\), with rails \(10\!-\!5\!-\!6\!-\!12\) and \(11\!-\!8\!-\!7\!-\!9\).
+\item
+  The remaining edges form the paths \(5\!-\!4\!-\!3\), \(0\!-\!1\!-\!7\) and \(0\!-\!2\!-\!3\), and the edges \(3\!-\!9\) and \(0\!-\!10\).
+\end{itemize}
+
+Suppose \(\varphi\) embeds \(G_{13}\) in \(Q(N)\). Translate so that \(\varphi(5)=\emptyset\), and view vertices of \(Q(N)\) as subsets of \([N]\).
+
+\emph{Facts used.}
+
+\begin{itemize}
+\tightlist
+\item
+  In a cube, a 4-cycle has equal labels on opposite edges and distinct labels on adjacent edges.
+\item
+  \(|\varphi(u)\triangle\varphi(v)|\le d_G(u,v)\), and the two have the same parity.
+\item
+  \(\varphi\) is injective.
+\end{itemize}
+
+\emph{Ladder positions.}
+
+\begin{itemize}
+\tightlist
+\item
+  All rungs get the same label \(r\).
+\item
+  The rails get labels \(\alpha\) (\(10\!-\!5\), \(11\!-\!8\)), \(\beta\) (\(5\!-\!6\), \(8\!-\!7\)) and \(\gamma\) (\(6\!-\!12\), \(7\!-\!9\)), with \(r\notin\{\alpha,\beta,\gamma\}\), \(\alpha\ne\beta\) and \(\beta\ne\gamma\).
+\item
+  Hence: \(8=\{r\}\), \(10=\{\alpha\}\), \(11=\{\alpha,r\}\), \(6=\{\beta\}\), \(7=\{\beta,r\}\), \(12=\{\beta,\gamma\}\), \(9=\{\beta,\gamma,r\}\).
+\end{itemize}
+
+\emph{Vertex 3.} The path \(5\!-\!4\!-\!3\) and injectivity give \(|\varphi(3)|=2\). Since \(3\sim9\), \(\varphi(3)=\{\beta,\gamma,r\}\triangle\{z\}\) with \(z\in\{\beta,\gamma,r\}\). The values \(\{\beta,r\}\) and \(\{\beta,\gamma\}\) are taken by 7 and 12, so \(\varphi(3)=\{\gamma,r\}\).
+
+\emph{Vertex 0, first step.} Since \(0\sim10\), \(\varphi(0)=\{\alpha,w\}\) with \(w\ne\alpha\), because \(\varphi(5)=\emptyset\) is taken. The path \(0\!-\!1\!-\!7\) gives \(|\{\alpha,w\}\triangle\{\beta,r\}|=2\). As \(\alpha\notin\{\beta,r\}\), this forces \(w\in\{\beta,r\}\). Since \(\{\alpha,r\}\) is taken by 11, \(\varphi(0)=\{\alpha,\beta\}\).
+
+\emph{Vertex 0, second step.} The path \(0\!-\!2\!-\!3\) gives \(|\{\alpha,\beta\}\triangle\{\gamma,r\}|=2\). Here \(\beta\notin\{\gamma,r\}\) and \(r\notin\{\alpha,\beta\}\), so \(\beta\) and \(r\) are both in the difference. This forces \(\alpha=\gamma\). But then \(\varphi(0)=\{\beta,\gamma\}=\varphi(12)\), a contradiction.
+\end{proof}
+
+\textbf{Certificate for minimality.} \texttt{35-critical-cubical.py} prints, for each of the 18 edges \(e\), an explicit embedding of \(G_{13}-e\) in \(Q(4)\) or \(Q(5)\). Each is a list of 13 binary words that can be checked by hand.
+
+The exhaustive embedding search builds a BFS spanning tree and introduces coordinate labels in canonical order. It is complete, and agrees with a direct-placement search on random graphs; the direct search in \(Q(12)\) also confirms that \(G_{13}\) is not cubical, in about 2 min with the default run.
+
+The \(T\)-images are checked directly; we do not rely on Theorem 1, whose figure we reconstructed. Run time: 0.4 s with \texttt{-\/-quick}.
+
+\textbf{Relation to the literature.}
+
+\begin{itemize}
+\tightlist
+\item
+  No paper found exhibits a critical graph with \(e/n>4/3\); 36 citing papers were scanned, and \sout{Stout's} Livingston and Stout's hypercube-embedding survey (1988) \cite{stout-1988} was searched (corrected 2026-12-21: the survey has two authors, M.~Livingston and Q.\,F.~Stout).
+\item
+  One lead could pre-empt the result. \sout{Stout reports} Livingston and Stout report that Havel (1976, \emph{Embedding grids with diagonals into cubes}) \cite{havel-1976} built arbitrarily large cube-critical graphs from meshes with extra edges, and such graphs might exceed \(4/3\). We could not obtain that paper.
+\item
+  We found no reference for \(G_{13}\).
+\end{itemize}
+
+\textbf{Status.} Proof complete for non-cubicality. Minimality is certified by the explicit embeddings. The answer to the first part of question (5) is yes. Unboundedness of \(e/n\) remains open.
+
+
+\section{\texorpdfstring{Tilings in which every fault line is broken at least \(k\) times (Graham 1981)}{Tilings in which every fault line is broken at least k times (Graham 1981)}}\label{sec:tilings}
+
+\textbf{Setting.}
+
+\begin{itemize}
+\tightlist
+\item
+  Tile a \(p\times q\) rectangle with dominoes. Its fault lines are the \(q-1\) interior vertical and \(p-1\) interior horizontal grid lines.
+\item
+  A domino \emph{breaks} the line through its middle. Each domino breaks exactly one line, so a tiling breaks lines \(pq/2\) times in all.
+\item
+  Graham's theorem is the case \(k=1\): a fault-free tiling exists iff \(pq\) is even, \(p,q\ge5\) and \((p,q)\ne(6,6)\).
+\end{itemize}
+
+\textbf{What the paper states.} R. L. Graham, \emph{Fault-free tilings of rectangles}, in \emph{The Mathematical Gardner} (1981), 120--126 \cite{rlg-1981_01_fault_free_tilings}. ``What next?'', p.~126 (page image): ``What if we require each fault-line to be broken by at least 2 tiles? At least \(n\)?''
+
+\begin{theorem}\label{thm:tilings}
+
+(a) \emph{Parity and count.}
+
+\begin{itemize}
+\tightlist
+\item
+  A line at distance \(t\) from a side, running parallel to a side of length \(d\), is broken \(\equiv dt\pmod 2\) times.
+\item
+  Hence a necessary condition for ``every line broken \(\ge k\) times'' is that the sum over lines of the least admissible number of breaks is \(\le pq/2\). For \(k=2,3\) this condition reads:
+\end{itemize}
+
+\begin{center}\normalfont\small
+\begin{tabular}{lll}
+\toprule
+ & \(p,q\) even & \(p\) odd, \(q\) even \\
+\midrule
+\(k=2\) & \((p-4)(q-4)\ge8\) & \((p-5)(q-4)\ge12\) \\
+\(k=3\) & \((p-8)(q-8)\ge48\) & \((p-7)(q-8)\ge40\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(b) For \(k=2\) the condition is sufficient. A \(p\times q\) domino tiling with every fault line broken at least twice exists iff \(pq\) is even and the \(k=2\) inequality holds. The minimal cases, up to rotation, are \(6\times8\), \(7\times10\), \(9\times8\) and \(11\times6\).
+
+(c) For \(k=3\) the condition is also sufficient. A \(p\times q\) domino tiling with every fault line broken at least three times exists iff \(pq\) is even and the \(k=3\) inequality holds. The minimal rectangles are the nine \(9\times28\), \(11\times18\), \(13\times16\), \(15\times14\), \(17\times12\), \(27\times10\), \(10\times32\), \(12\times20\) and \(14\times16\).
+
+\begin{itemize}
+\tightlist
+\item
+  Tilings exist for \(9\times28\), \(27\times10\) and \(10\times32\); the encoded tilings are in the script.
+\item
+  \sout{The other six are undecided.} The other six are tiled as well, by a depth-first search in the script (corrected 2026-12-21: the search was run after the first draft and settles the case \(k=3\)).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+
+\emph{Parity.} The part of the rectangle on one side of a vertical line at distance \(t\) has area \(pt\). It is covered by whole dominoes and by one half of each breaking domino, so the number of breaks is \(\equiv pt\pmod 2\).
+
+\emph{Count.} Sum the least \(c\ge k\) with the right parity over all lines. For \(k=2\) with \(p\) odd and \(q\) even:
+
+\begin{itemize}
+\tightlist
+\item
+  the vertical lines need \(3\) (odd \(t\)) or \(2\) (even \(t\)), a total of \(\frac{5q}2-2\);
+\item
+  the horizontal lines need 2 each, a total of \(2(p-1)\);
+\item
+  so the condition \(\frac{5q}2-2+2(p-1)\le\frac{pq}2\) is equivalent to \((p-5)(q-4)\ge12\).
+\end{itemize}
+
+The other three cases are the same computation.
+
+\emph{Stretch lemma.}
+
+\begin{itemize}
+\tightlist
+\item
+  Suppose a tiling of \(p\times q\) has every line broken \(\ge k\) times, and some vertical line is broken \(c\) times with \(k\le c\le p-k\).
+\item
+  Insert two columns at that line. In each row where a domino crossed the line, keep that domino and add one horizontal domino. In every other row, add one horizontal domino across the two new columns.
+\item
+  The three new lines are broken \(c\), \(p-c\) and \(c\) times, and all other counts are unchanged. This gives a tiling of \(p\times(q+2)\) with the same property.
+\item
+  Such a line exists whenever the count holds. Otherwise every vertical line would be broken \(\ge p-k+1\) times, and the total would be at least \((q-1)(p-k+1)+k(p-1)>pq/2\).
+\item
+  The script checks this last inequality for \(k=2,3\) and all sides \(<80\); for \(k=2\) it holds for all \(p,q\ge2\). For \(k=3\) it reads \((p-4)q/2+2p-1>0\), which holds for all \(p\ge4\); the count forces \(p,q\ge9\).
+\end{itemize}
+
+\emph{Conclusion.} Every rectangle that satisfies the count is reached from a minimal one by such stretches. The minimal rectangles are tiled:
+
+\begin{itemize}
+\tightlist
+\item
+  for \(k=2\), by a transfer-matrix DP over columns, whose state is the protruding cells plus the breaks of each horizontal line capped at \(k\);
+\item
+  for \(k=3\), by a depth-first search over columns that tracks how far each line's break count exceeds its minimum, and cuts a branch when the total excess exceeds \(pq/2\) minus the sum of the minima. It finds all nine tilings in under a second, and each is checked cell by cell.
+\end{itemize}
+
+As further checks, the same DP reproduces Graham's \(k=1\) theorem for \(p\le8\), \(q\le10\), and for \(k=2\) it finds that existence is equivalent to the count for \(p\le9\).
+
+Script: \texttt{76-fault-free-tilings.py}. Run time: 0.4 s with \texttt{-\/-quick}, which includes the \(k=3\) search. With \texttt{-\/-search}, the DP also re-finds the three encoded \(k=3\) tilings in a few minutes.
+\end{proof}
+
+\textbf{Relation to the literature.}
+
+\begin{itemize}
+\tightlist
+\item
+  Montelius (arXiv:1912.04445) \cite{montelius-2019} and Dettling--Goetzinger (2022) \cite{dettling-goetzinger-2022} treat \(k=1\) variants.
+\item
+  The Golomb--Jewett \cite{golomb-jewett} counting for \(6\times6\) is the \(k=1\) case.
+\item
+  For \(k\ge2\), we found no reference.
+\end{itemize}
+
+\textbf{Status.} \(k=2\): proof complete. \(k=3\): \sout{reduced to nine rectangles, of which three are verified and six are open (the DP needs too much memory at cross-section 11--14)} proof complete, with all nine minimal rectangles tiled by computer (corrected 2026-12-21: the six open rectangles were tiled by the depth-first search). \(k\ge4\): the same reduction applies, but has not been computed.
+
+\appendix
+\section{Reproduction}\label{app:repro}
+
+The scripts are bundled with this note in the directory \texttt{code/} and are also on the project site, \url{https://www.tarab.ai/rongraham/}. Each is a single standard-library Python~3 file. Run it as \texttt{python3 code/<script> -\/-quick}; it prints a \texttt{PASS} line and exits~0. Without \texttt{-\/-quick} it runs the default (full) check. The quick-mode times in \cref{tab:repro} were re-measured for this archive copy (wall clock, CPython~3.14, Apple-silicon laptop); the default-mode times are those stated in the sections above.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}r>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\caption{Scripts, what they check, and running times.}\label{tab:repro}\\
+\toprule
+Script & What it checks & Quick & Default \\
+\midrule\endfirsthead
+\toprule
+Script & What it checks & Quick & Default \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{91-highly-irregular-trees.py} (\cref{sec:hit}) & potential certificate for $127\beta\le79n-22$; exact maximum of $\beta$ for $n\le60$; the trees $T_m$ and their exact MIS & 1.1~s & 6.8~s \\
+\texttt{141-dynamic-location-rho04.py} (\cref{sec:dyn}) & Table~1 entries ($u+w\le2$, $(0,3)$, $(1,2)$ in quick mode); exhaustive search giving $\rho(0,4)=5/3$; with \texttt{-\/-slow}, $\rho(4,0)=3$ and $\rho(0,5)=3/2$ & 14.6~s & 77~s; \texttt{-\/-slow} about 15~min \\
+\texttt{124-graceful-configurations.py} (\cref{sec:graceful}) & region geometry; exhaustive search for $C_5$, $C_7$ ($C_9$ in default mode); \cref{prop:sumidentity} numerically & 1.0~s & 145~s \\
+\texttt{185-liar-majority-odd-n.py} (\cref{sec:liar}) & exhaustive checks of \cref{prop:liar}(a) for $t\le3$ and (b); the even-$n$ construction & 0.1~s & 0.1~s \\
+\texttt{133-sums-of-distinct-powers.py} (\cref{sec:powers}) & representations, non-representability, sweep to $10^{60}$ (quick) or $10^{10000}$ & 0.1~s & 0.6~s \\
+\texttt{70-dominating-pair.py} (\cref{sec:dompair}) & the printed $F$ and its completion; $f(11)=11$; lower bound by brute force on random small graphs & 3.4~s & 23~s \\
+\texttt{123-routing-trees.py} (\cref{sec:routing}) & $rt(T)$ for all trees with $n\le7$ (quick) or $n\le8$, and $rt(Q_3)=4$ & 0.8~s & 22~s \\
+\texttt{34-primitive-girth.py} (\cref{sec:girth}) & primitivity of $G_{24}$ and $G_{76}$; embeddings in $PG(2,3)$ and $W(3)$ & 1.5~s & same; census: see below \\
+\texttt{60-double-stars.py} (\cref{sec:doublestars}) & all non-trivial solutions with $b\le10^9$ (quick) or $10^{12}$; Chebyshev completeness; characteristic polynomial & 0.2~s & 3~s \\
+\texttt{24-simplicial-lattice.py} (\cref{sec:simplicial}) & roots; the 28-point box bound; the mod-3 colouring; the 14-point set & 0.7~s & same \\
+\texttt{112-tournament-deviation.py} (\cref{sec:tournament}) & the identity on all tournaments with $n\le5$ (quick) or $n\le6$, random and transitive tournaments & 0.2~s & 2.5~s \\
+\texttt{151-poset-juggling.py} (\cref{sec:juggling}) & literal enumeration of patterns against $\chi_{G_P}(b)$ and Theorem~12; cut invariance & 0.1~s & 1~s \\
+\texttt{128-drop-polynomials.py} (\cref{sec:drop}) & all chromatic polynomials on $\le6$ vertices against rook vectors of boards & 3.7~s & 4~s \\
+\texttt{157-apollonian-roots.py} (\cref{sec:apollonian}) & counts $N(T)$ to $T=3200$ (quick) or $12800$; the constant $c$ & 4.3~s & 25~s \\
+\texttt{35-critical-cubical.py} (\cref{sec:cubical}) & non-cubicality of $G_{13}$; explicit embeddings of each $G_{13}-e$; the $T$-images & 0.4~s & $\approx2.5$~min \\
+\texttt{76-fault-free-tilings.py} (\cref{sec:tilings}) & counting conditions, stretch inequality, transfer-matrix DP for $k=2$, the three encoded $k=3$ tilings, depth-first search tiling all nine minimal $k=3$ rectangles & 0.4~s & 2~s; \texttt{-\/-search} 3.5~min \\
+\end{longtable}}
+
+\emph{The census of \cref{sec:girth}(c).} \texttt{34-primitive-girth.py -\/-census} (about 5~min, $\le17$ vertices) and \texttt{-\/-census18} (about 33~min) compile (with \texttt{cc}) and run a C enumerator. Its source, extracted verbatim from the verification file \texttt{zk/\_verify/V-01-checks.py} of the project, is bundled as \texttt{code/34-primitive-girth-census.c}, so these modes also run standalone; without that file the script stops with a message saying where to find it.
+
+\emph{Packaging.} All other scripts read nothing from disk and write nothing. The \texttt{code/} directory is a copy of the project's \texttt{writing/code/}, except that \texttt{34-primitive-girth.py} also looks for the bundled C file; in-file comments may refer to the project's folder layout.
+
+\section*{Provenance}
+This work was carried out in the Tarab AI lab, as an extension of its papers experiment (\href{https://www.tarab.ai/papers.html}{tarab.ai/papers}); the experiment was designed and operated by Z\"uri Bar Yochay.  All reading, analysis, mathematical content, proofs, computations and writing are due to Claude, an AI model made by Anthropic: Claude Fable for the first 23 reading batches, Claude Opus from batch 24 on.  The papers studied are those on Graham's publication page at UCSD, \href{https://mathweb.ucsd.edu/~ronspubs/}{mathweb.ucsd.edu/\textasciitilde ronspubs}.  Texts CC~BY~4.0; code Apache-2.0.
+
+\bibliographystyle{plainurl}
+\bibliography{refs}
+
+\end{document}

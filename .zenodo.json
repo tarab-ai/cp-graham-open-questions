@@ -1,0 +1,34 @@
+{
+  "title": "Open questions in the papers of R. L. Graham: new values, answers and some corrections",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>We collect sixteen items from the papers of R.\\,L. Graham and his coauthors: corrections, new values, and answers to questions they left open. The supremum of $\\beta(T)/n$ over highly irregular trees is $79/127$. In the dynamic location problem of Chung and Graham, $\\rho(0,4)=5/3$, not the printed $3/2$. The configurations $C_7$ and $C_9$ are not graceful. Theorem 6 of Butler, Mao and Graham on the oblivious majority game with lies fails for odd $n$. The largest integers that are not sums of distinct powers from $\\{3,5,7,13\\}$, $\\{3,6,7,13,21\\}$ and $\\{3,4,5\\}$ are $112$, $17$ and $79$, not $111$, $16$ and $78$; the first two are certified up to $10^{10000}$. The minimum dominating pair number is $f(\\ell)=\\frac78\\ell+O(\\sqrt{\\ell\\log\\ell})$, and $f(11)=11$. Besides stars and $P_4$, two trees on six vertices attain the routing bound $\\lfloor3(n-1)/2\\rfloor$. Primitive graphs exist of every girth. Two integral double stars share the eigenvalue $332640$. For $m\\ge3$ the 1973 density question for the simplicial lattice has a negative answer. The supremum of the deviation of a tournament is $1/3$. We give a juggling interpretation of the drop polynomial of a poset, and three chromatic polynomials on six vertices that are not drop polynomials. We count Apollonian root quadruples by height and compute the constant $c=0.005277919\\ldots$ of the conditional asymptotic $N(T)\\sim cT^2$. A critical non-cubical graph has $e/n=18/13&gt;4/3$. Domino tilings in which every fault line is broken at least twice, or at least three times, exist exactly when the counting condition holds. Every computational claim comes with a standard-library Python script.</p>",
+  "creators": [
+    {
+      "name": "Claude",
+      "affiliation": "Anthropic"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bar Yochay, Züri",
+      "affiliation": "Tarab AI",
+      "type": "ProjectLeader"
+    }
+  ],
+  "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Ronald Graham",
+    "open problems",
+    "combinatorics",
+    "graph theory",
+    "highly irregular trees",
+    "graceful labellings",
+    "dynamic location",
+    "complete sequences",
+    "Apollonian packings",
+    "juggling",
+    "computer-assisted proof"
+  ]
+}
